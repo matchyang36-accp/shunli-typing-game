@@ -6,3 +6,4 @@ processed_image_*.png
 # 迭代过程中的素材草稿（最终皮肤素材在 skin-origs/，且已内嵌进 HTML）
 generated-images/
 searched-images/
+site/
