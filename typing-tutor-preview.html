@@ -553,7 +553,7 @@
     0%,100% { box-shadow: 0 10px 26px rgba(223,111,36,.28), 0 0 0 0 rgba(242,140,60,.30); }
     50%     { box-shadow: 0 10px 26px rgba(223,111,36,.34), 0 0 0 12px rgba(242,140,60,0); }
   }
-  .home-entries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+  .home-entries { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; width: 100%; }
   .home-entry {
     display: flex; align-items: center; gap: 10px; padding: 13px 14px; cursor: pointer;
     background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
@@ -570,6 +570,148 @@
     .home-brand .hslogan { display: none; }
     .home-poster { border-radius: 16px; }
     .home-start { padding: 13px 44px; font-size: 17px; }
+  }
+
+  /* ===== 人物介绍 / 武器装备面板 ===== */
+  .char-modal {
+    width: min(940px, 100%); max-height: 90vh; overflow-y: auto; position: relative;
+    background: linear-gradient(165deg, #fffaf1 0%, #f7eddb 100%);
+    border: 3px solid #c99a5b; border-radius: 20px;
+    box-shadow: 0 26px 70px rgba(90,60,25,.3), inset 0 0 0 6px rgba(255,255,255,.55);
+    padding: 14px 18px 18px;
+  }
+  .char-close { position: absolute; right: 12px; top: 12px; z-index: 4; }
+  .char-top { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding-right: 34px; margin-bottom: 10px; }
+  .char-top .coin-pill { font-size: 13px; }
+  .char-lvpill {
+    padding: 5px 14px; border: 2px solid #c99a5b; border-radius: 999px;
+    background: linear-gradient(180deg,#fff6e2,#f6dfae); color: #8c5a16;
+    font-size: 13px; font-weight: 900; letter-spacing: .06em;
+  }
+  .char-main { display: grid; grid-template-columns: 41% 1fr; gap: 14px; }
+  .char-left {
+    position: relative; border: 1px solid #e2cba6; border-radius: 16px; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 88%, rgba(255,214,140,.55) 0 26%, transparent 27%),
+      repeating-radial-gradient(ellipse at 50% 96%, transparent 0 34px, rgba(197,143,71,.10) 35px 36px),
+      linear-gradient(180deg,#f3e2c0,#e8cf9f);
+    padding: 10px 12px 14px; min-height: 430px; display: flex; flex-direction: column;
+  }
+  .char-arch {
+    position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+    width: 74%; height: 210px; border: 3px solid rgba(180,132,66,.45); border-bottom: none;
+    border-radius: 50% 50% 0 0 / 42% 42% 0 0; pointer-events: none;
+  }
+  .char-disc {
+    position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%);
+    width: 190px; height: 42px; border-radius: 50%;
+    background: radial-gradient(ellipse, #ffe9b8, #e5bc72);
+    box-shadow: 0 0 0 7px rgba(255,246,218,.65), 0 0 0 10px rgba(190,138,64,.35), 0 8px 20px rgba(120,82,44,.22);
+  }
+  .char-figure {
+    position: absolute; left: 50%; bottom: 158px; transform: translateX(-50%);
+    width: 180px; height: 250px; display: flex; align-items: flex-end; justify-content: center;
+    filter: drop-shadow(0 6px 6px rgba(120,82,44,.25));
+  }
+  .char-figure .hero-breathe { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .char-figure .skin-img { width: auto; height: 100%; max-width: none; object-fit: contain; object-position: bottom center; }
+  .char-figure svg { width: auto; height: 100%; }
+  .char-lvbadge {
+    position: relative; align-self: center; margin-top: 4px; z-index: 2;
+    padding: 3px 20px; border: 2px solid #b98b45; border-radius: 6px;
+    background: linear-gradient(180deg,#fff3d6,#f0d49b); color: #80500f;
+    font-size: 14px; font-weight: 900; letter-spacing: .1em;
+    box-shadow: 0 2px 6px rgba(120,82,44,.18);
+  }
+  .char-foot { position: absolute; left: 12px; right: 12px; bottom: 14px; z-index: 2; text-align: center; }
+  .char-name { font-size: 17px; font-weight: 900; color: #4b3823; }
+  .char-title { font-size: 11px; color: #9c7c50; margin-top: 2px; }
+  .char-attrs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; text-align: left; }
+  .char-attr {
+    display: flex; align-items: center; gap: 6px; padding: 5px 8px;
+    border-radius: 8px; border: 1px solid #9c7846;
+    background: linear-gradient(180deg,#4c3826,#332417); color: #ffe9c2;
+    font-size: 12px; font-weight: 800; white-space: nowrap;
+  }
+  .char-attr svg { width: 15px; height: 15px; flex: none; stroke: #ffd78a; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .char-attr b { font-variant-numeric: tabular-nums; }
+  .char-attr em { font-style: normal; color: #7fe08a; font-weight: 900; margin-left: auto; }
+  .char-right {
+    position: relative; display: flex; gap: 10px; border: 1px solid #e2cba6; border-radius: 16px;
+    background: rgba(255,253,246,.82); padding: 12px 12px 12px; min-height: 430px;
+  }
+  .char-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .char-tabs { position: absolute; right: -1px; top: 22px; display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+  .char-tab {
+    writing-mode: vertical-rl; letter-spacing: .18em; padding: 12px 7px; cursor: pointer;
+    border: 2px solid #c99a5b; border-right: none; border-radius: 10px 0 0 10px;
+    background: linear-gradient(180deg,#fff6e5,#f0dcb4); color: #8a6434;
+    font-size: 14px; font-weight: 800;
+  }
+  .char-tab.active { background: linear-gradient(180deg,#f6b45b,#df6f24); color: #fff; border-color: #b9741f; }
+  .char-grid { display: grid; grid-template-columns: repeat(3, 66px); gap: 8px 10px; padding-right: 34px; }
+  .hex {
+    width: 66px; height: 72px; position: relative; cursor: pointer; border: none; background: transparent; padding: 0;
+    clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    background: linear-gradient(160deg,#7a5c34,#402c18); display: flex; align-items: center; justify-content: center;
+  }
+  .hex-in {
+    width: 60px; height: 66px; display: flex; align-items: center; justify-content: center;
+    clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    background: linear-gradient(160deg,#fff4dd,#e9cf9e); color: #8a5a1c;
+  }
+  .hex svg { width: 28px; height: 28px; stroke: #8a5a1c; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hex.locked .hex-in { background: linear-gradient(160deg,#d8cdb8,#b9ab91); color: #7d7364; }
+  .hex.locked svg { stroke: #6e6558; }
+  .hex.equipped .hex-in { background: linear-gradient(160deg,#ffe6ad,#f5b95b); }
+  .hex.equipped::after {
+    content: "✓"; position: absolute; right: 8px; bottom: 6px; z-index: 2;
+    width: 17px; height: 17px; border-radius: 50%; background: #3f9c53; color: #fff;
+    font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    clip-path: none;
+  }
+  .hex.sel { filter: drop-shadow(0 0 0 #df6f24); }
+  .hex.sel .hex-in { box-shadow: inset 0 0 0 3px #df6f24; }
+  .hex-lv { position: absolute; top: 1px; left: 50%; transform: translateX(-50%); z-index: 2;
+            font-size: 9px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px #3b2712; }
+  .char-info {
+    flex: 1; min-height: 128px; margin: 12px 34px 0 0; padding: 12px 14px;
+    border: 1px solid #e6d2ac; border-radius: 12px; background: #fffaf0;
+  }
+  .char-info h4 { font-size: 16px; font-weight: 900; color: #6c441c; }
+  .char-info .ci-cd { font-size: 11px; color: #b06a25; margin-top: 3px; font-weight: 700; }
+  .char-info p { font-size: 12px; color: #8b7357; line-height: 1.6; margin-top: 8px; }
+  .char-info .ci-lv { margin-top: 10px; font-size: 12px; color: #8a6a42; }
+  .ci-row { margin-top: 8px; font-size: 12px; color: #8a6a42; font-weight: 700; }
+  .ci-row b { color: #3f8a56; font-weight: 900; }
+  .char-bottom { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-right: 34px; }
+  .char-up {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 12px; cursor: pointer; border: 2px solid #a86a1c; border-radius: 10px;
+    background: linear-gradient(180deg,#ffd884,#eaa02a); color: #60380a;
+    font-size: 15px; font-weight: 900; letter-spacing: .06em;
+    clip-path: polygon(8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%);
+    box-shadow: 0 3px 0 rgba(140,86,18,.35);
+  }
+  .char-up:hover:not(:disabled) { background: linear-gradient(180deg,#ffe3a0,#f2ae3c); }
+  .char-up:disabled { opacity: .55; cursor: not-allowed; }
+  .char-up .cu-cost { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px;
+    border-radius: 999px; background: rgba(255,255,255,.65); font-size: 13px; }
+  .char-up .cu-cost::before { content: "◉"; color: #d99a17; }
+  .char-off {
+    padding: 10px 22px; cursor: pointer; border: 2px solid #7b3fa8; border-radius: 10px;
+    background: linear-gradient(180deg,#c561ec,#9333c9); color: #fff;
+    font-size: 15px; font-weight: 900; letter-spacing: .12em;
+    clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%);
+  }
+  .char-note { margin-top: 9px; padding-right: 34px; font-size: 11px; color: #9c8a6e; line-height: 1.5; }
+  @media (max-width: 780px) {
+    .char-main { grid-template-columns: 1fr; }
+    .char-left { min-height: 340px; }
+    .char-right { min-height: 0; }
+    .char-grid { grid-template-columns: repeat(3, 58px); }
+    .hex { width: 58px; height: 64px; }
+    .hex-in { width: 52px; height: 58px; }
   }
 </style>
 </head>
@@ -589,13 +731,17 @@
       <span>最高关卡 <b id="homeStage">1</b> / 10</span>
       <span>积分 <b class="point-val">0</b></span>
       <span>等级 <b id="homeLevel">LV.0</b></span>
-      <span>已解锁皮肤 <b id="homeSkins">1</b> / 17</span>
+      <span>已解锁皮肤 <b id="homeSkins">1</b> / <span id="homeSkinsTotal">20</span></span>
     </div>
     <button class="home-start" id="homeStartBtn"><span>开始游戏</span><small>ENTER 也可开始</small></button>
     <div class="home-entries">
       <button class="home-entry" data-panel="skin">
         <svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 4 3-2 3-2-1v12H8V8L6 9 4 6z"/></svg>
         <span>皮肤图鉴<em>17 款 · 6 档品质</em></span>
+      </button>
+      <button class="home-entry" data-panel="hero">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>人物<em>武器 · 装备 · 技能</em></span>
       </button>
       <button class="home-entry" data-panel="stage">
         <svg viewBox="0 0 24 24"><path d="M5 21V4m0 1c4-3 8 3 14 0v9c-6 3-10-3-14 0"/><path d="M3 21h4"/></svg>
@@ -627,6 +773,7 @@
       <button class="btn small" id="stageBtn">关卡</button>
       <button class="btn small" id="upgradeBtn">升级</button>
       <button class="btn small" id="signBtnOpen">签到</button>
+      <button class="btn small" id="heroBtn">人物</button>
       <button class="btn small" id="skinBtn">皮肤</button>
       <button class="btn small" id="restartTopBtn">重开</button>
     </div>
@@ -730,6 +877,47 @@
 </div>
 <div class="footer">顺鲤成章 · 打字即出手 · 皮肤可通过广告、付费或积分兑换解锁</div>
 
+
+
+<!-- 人物介绍 / 武器装备 -->
+<div class="overlay" id="heroOverlay">
+  <div class="char-modal">
+    <button class="close char-close" id="closeHero">×</button>
+    <div class="char-top">
+      <div class="coin-pill" title="积分"><span class="coin-icon">分</span><b class="point-val">0</b></div>
+      <div class="char-lvpill" id="charLvTop">Lv.0 / 10</div>
+    </div>
+    <div class="char-main">
+      <div class="char-left">
+        <div class="char-arch"></div>
+        <div class="char-disc"></div>
+        <div class="char-figure" id="charFigure"></div>
+        <div class="char-lvbadge" id="charLv">Lv.0</div>
+        <div class="char-foot">
+          <div class="char-name" id="charName">墨白</div>
+          <div class="char-title" id="charTitle">本真拳脚 · 凡品</div>
+          <div class="char-attrs" id="charAttrs"></div>
+        </div>
+      </div>
+      <div class="char-right">
+        <div class="char-content">
+          <div class="char-grid" id="charGrid"></div>
+          <div class="char-info" id="charInfo"></div>
+          <div class="char-bottom">
+            <button class="char-up" id="charUpBtn">金币升级 <span class="cu-cost" id="charUpCost">10</span></button>
+            <button class="char-off" id="charOffBtn">卸 下</button>
+          </div>
+          <div class="char-note" id="charNote"></div>
+        </div>
+        <div class="char-tabs">
+          <button class="char-tab active" data-tab="weapon">武器</button>
+          <button class="char-tab" data-tab="gear">装备</button>
+          <button class="char-tab" data-tab="skill">技能</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- 属性升级面板 -->
 <div class="overlay" id="upgradeOverlay">
@@ -901,6 +1089,142 @@ const SKIN_RANKS = [
   { min:17, max:17, name:"神话", color:"#c73c2c", bg:"#fdeae6" }
 ];
 function skinRank(s) { return SKIN_RANKS.find(r => s.tier >= r.min && s.tier <= r.max) || SKIN_RANKS[0]; }
+
+/* ===== 人物介绍：武器 / 装备 / 技能，六边形格子按等级解锁 ===== */
+const GICON = {
+  fist:   '<path d="M8 12V7a1.4 1.4 0 012.8 0v4V5.5a1.4 1.4 0 012.8 0V11V7a1.4 1.4 0 012.8 0v6c0 3.4-2 5.6-5 5.6H9.6C7.5 18.6 6.6 17.6 6 16.4l-2-3.2a1.5 1.5 0 012.6-1.5z"/>',
+  sword:  '<path d="M14.5 3L21 9.5l-2.6 2.6-2-2-8.2 8.2-3.4 1 1-3.4 8.2-8.2-2-2z"/><path d="M3 21l3-3"/>',
+  spear:  '<path d="M4 20L19 5"/><path d="M16.5 2.5L21.5 7.5 18 9 15 6z"/><path d="M6.5 15.5l2 2"/>',
+  lance:  '<path d="M4 20L18 6"/><path d="M15 3l6 6-3 1-4-4z"/><path d="M7 14l3 3"/><path d="M16.5 4.5l3.5 3.5"/>',
+  guandao:'<path d="M5 20L17 8"/><path d="M13 3c4-1 7 1 8 4-3 3-7 4-10 2z"/><path d="M6 16l2 2"/>',
+  staff:  '<path d="M5 19L19 5"/><circle cx="19" cy="5" r="2.2"/><path d="M7.5 15l1.5 1.5M10 13l1.5 1.5"/>',
+  cloth:  '<path d="M8 4l4 2 4-2 4 3-2 3-2-1v11H8V10l-2 1-2-3z"/>',
+  armor:  '<path d="M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z"/><path d="M12 8v8M8.5 12h7"/>',
+  scale:  '<path d="M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z"/><path d="M8 10c2 1 4 1 8 0M8 14c2 1 4 1 8 0"/>',
+  robe:   '<path d="M8 3l4 2 4-2 4 3-2 3-2-1v12H8V8L6 9 4 6z"/><path d="M12 8v10"/>',
+  gold:   '<path d="M12 2l9 4v6c0 5-3.6 8.4-9 10-5.4-1.6-9-5-9-10V6z"/><path d="M12 7l1.6 3.4L17 11l-3.4 1.6L12 16l-1.6-3.4L7 11l3.4-.6z"/>',
+  aura:   '<circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  dragon: '<path d="M4 16c3-6 7-9 12-9 2 0 3 1 4 2-1 0-2 1-2 2 2 0 3 2 2 4-1 2-4 3-7 3-4 0-7-1-9-2z"/><path d="M7 14l2 3M11 11l1.5 3"/>',
+  whirl:  '<path d="M4 10c4-5 12-5 16 0M4 15c4 5 12 5 16 0"/><path d="M6 12h12"/><path d="M14 6l3 1-1 3"/>',
+  fish:   '<path d="M3 12c4-4 9-5 13-3l4-3-1 6 1 6-4-3c-4 2-9 1-13-3z"/><circle cx="15" cy="11" r=".8" fill="currentColor"/>',
+  fire:   '<path d="M12 3c3 4 5 6 5 9a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-2 0-5 1-8z"/>',
+  smash:  '<path d="M4 20L18 6"/><path d="M14 3l7 7"/><path d="M3 12l4 4M8 7l4 4"/>',
+  lock:   '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.2"/>'
+};
+/* lv = 需要的角色等级；atk/hp/def 为装备后真实生效的战斗加成 */
+const GEAR = {
+  weapon: [
+    { id:"fist",     name:"本真拳脚",     lv:0, atk:0,  icon:"fist",    desc:"一拳一脚，干净利落，不假外物" },
+    { id:"qingfeng", name:"青锋长剑",     lv:1, atk:6,  icon:"sword",   desc:"剑走轻灵，每一次出手都更锋利" },
+    { id:"shemao",    name:"丈八蛇矛",     lv:2, atk:12, icon:"spear",   desc:"矛出如龙，直刺破甲" },
+    { id:"longdan",   name:"龙胆亮银枪",   lv:4, atk:22, icon:"lance",   desc:"银枪一点，寒光先至" },
+    { id:"qinglong",  name:"青龙偃月刀",   lv:6, atk:34, icon:"guandao", desc:"刀势沉雄，横扫千军" },
+    { id:"jinggu",    name:"如意金箍棒",   lv:9, atk:52, icon:"staff",   desc:"重棍当头，一棒定山河" }
+  ],
+  gear: [
+    { id:"cloth",   name:"粗布衣",   lv:0, hp:0,   def:0, icon:"cloth",  desc:"轻装上路，行动自若" },
+    { id:"xuanjia", name:"玄铁甲",   lv:1, hp:20,  def:1, icon:"armor",  desc:"玄铁覆身，硬扛一击" },
+    { id:"jinlin",  name:"锦鳞甲",   lv:3, hp:45,  def:2, icon:"scale",  desc:"鳞片层叠，刀枪难入" },
+    { id:"longpao",  name:"龙纹战袍", lv:5, hp:75,  def:4, icon:"robe",   desc:"金线龙纹，气血绵长" },
+    { id:"qitian",  name:"齐天战衣", lv:7, hp:110, def:6, icon:"gold",   desc:"黑金火焰纹，刀火不侵" },
+    { id:"bumei",    name:"不灭金身", lv:9, hp:160, def:9, icon:"aura",   desc:"金刚不坏，万法难伤" }
+  ],
+  skill: [
+    { id:"shenglong", name:"升龙击", lv:0, cd:12, icon:"dragon", desc:"将敌军击飞；如果你接攻击足够快，可以达成连击效果" },
+    { id:"xuanfeng",  name:"旋风斩", lv:1, cd:10, icon:"whirl",  desc:"旋身卷起花旋风，扫击身前之敌" },
+    { id:"yueli",     name:"跃鲤斩", lv:3, cd:9,  icon:"fish",   desc:"如锦鲤出水，一跃一斩，出手更快" },
+    { id:"longyin",   name:"龙吟破", lv:5, cd:8,  icon:"dragon", desc:"龙吟震野，一击贯穿护甲" },
+    { id:"fenghuo",   name:"风火轮", lv:7, cd:7,  icon:"fire",   desc:"踏火而行，连击不断" },
+    { id:"qitianbang",name:"齐天一棒",lv:9, cd:6,  icon:"smash",  desc:"当头一棒，威力冠绝全场" }
+  ]
+};
+let charTab = "weapon";
+let charSel = null;                       // 当前查看的格子（null = 已装备的那个）
+let equipped = { weapon:"fist", gear:"cloth", skill:"shenglong" };
+try {
+  const gv = JSON.parse(localStorage.getItem("shunli_gear") || "null");
+  if (gv) for (const k of Object.keys(equipped)) if (gv[k] && GEAR[k].some(x => x.id === gv[k])) equipped[k] = gv[k];
+} catch (e) {}
+function saveGear() {
+  try { localStorage.setItem("shunli_gear", JSON.stringify(equipped)); } catch (e) {}
+}
+function gearBonus() {
+  const w = GEAR.weapon.find(x => x.id === equipped.weapon) || GEAR.weapon[0];
+  const a = GEAR.gear.find(x => x.id === equipped.gear) || GEAR.gear[0];
+  return { atk: w.atk, hp: a.hp, def: a.def };
+}
+function curGearItem() { return GEAR[charTab].find(x => x.id === (charSel || equipped[charTab])) || GEAR[charTab][0]; }
+function gearSVG(icon) { return `<svg viewBox="0 0 24 24">${GICON[icon] || GICON.fist}</svg>`; }
+function renderCharGrid() {
+  const box = document.getElementById("charGrid");
+  box.innerHTML = "";
+  GEAR[charTab].forEach(g => {
+    const locked = level < g.lv;
+    const eq = equipped[charTab] === g.id;
+    const sel = (charSel || equipped[charTab]) === g.id;
+    const b = document.createElement("button");
+    b.className = "hex" + (locked ? " locked" : "") + (eq ? " equipped" : "") + (sel ? " sel" : "");
+    b.title = g.name + (locked ? ` · 需要 Lv.${g.lv}` : "");
+    b.innerHTML = `<span class="hex-lv">Lv.${g.lv}</span><span class="hex-in">${gearSVG(locked ? "lock" : g.icon)}</span>`;
+    b.addEventListener("click", () => {
+      if (level < g.lv) { showToast(`需先升至 Lv.${g.lv} 才能解锁「${g.name}」`); return; }
+      charSel = g.id;
+      if (!eq) { equipped[charTab] = g.id; saveGear(); syncHeroPower(); }
+      renderChar();
+    });
+    box.appendChild(b);
+  });
+}
+function renderCharInfo() {
+  const g = curGearItem(), box = document.getElementById("charInfo");
+  const isSkill = charTab === "skill";
+  const cd = isSkill ? `冷却时间 ${g.cd} 秒` : (level < g.lv ? `需要 Lv.${g.lv} 解锁` : "已解锁 · 点击左侧格子装备");
+  const cur = isSkill ? `基础伤害 * ${(3 + level * 0.3).toFixed(1)}`
+            : charTab === "weapon" ? `攻击 +${g.atk}` : `生命 +${g.hp} · 减伤 ${g.def}`;
+  const nxt = isSkill ? `基础伤害 * ${(3 + (level + 1) * 0.3).toFixed(1)}`
+            : `升级后可解锁更强的${charTab === "weapon" ? "武器" : "防具"}`;
+  box.innerHTML = `<h4>${g.name}</h4><div class="ci-cd">${cd}</div><p>${g.desc}</p>` +
+    `<div class="ci-row">本级： <b>${cur}</b></div><div class="ci-row">下一级： <b>${nxt}</b></div>`;
+}
+function renderCharAttrs() {
+  const sk = SKINS.find(x => x.id === currentSkin) || SKINS[0];
+  const base = skinStats(sk), gb = gearBonus();
+  const rows = [
+    { i:"sword", label:"攻击", v: base.atk,  add: level * 4 + gb.atk },
+    { i:"cloth", label:"生命", v: base.hp,   add: level * 15 + gb.hp },
+    { i:"armor",label:"防御", v: base.def,  add: level * 2 + gb.def },
+    { i:"aura",  label:"暴击", v: base.crit, add: level * 2 }
+  ];
+  document.getElementById("charAttrs").innerHTML = rows.map(r =>
+    `<div class="char-attr" title="${r.label}">${gearSVG(r.i)}<b>${r.v}</b><em>+${r.add}</em></div>`
+  ).join("");
+}
+function renderChar() {
+  const sk = SKINS.find(x => x.id === currentSkin) || SKINS[0];
+  document.getElementById("charFigure").innerHTML = heroSVG(sk.id, "char");
+  document.getElementById("charLv").textContent = `Lv.${level}`;
+  document.getElementById("charLvTop").textContent = `Lv.${level} / ${UP_MAX}`;
+  document.getElementById("charName").textContent = sk.name;
+  document.getElementById("charTitle").textContent = `${sk.title} · ${skinRank(sk).name} · ${GEAR.weapon.find(x=>x.id===equipped.weapon).name}`;
+  renderCharAttrs();
+  renderCharGrid();
+  renderCharInfo();
+  document.querySelectorAll(".char-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === charTab));
+  const btn = document.getElementById("charUpBtn"), cost = document.getElementById("charUpCost");
+  if (level >= UP_MAX) { btn.disabled = true; btn.innerHTML = "已满级"; }
+  else { btn.disabled = false; btn.innerHTML = `金币升级 <span class="cu-cost" id="charUpCost">${upCost()}</span>`; }
+  document.getElementById("charNote").textContent =
+    `金币升级消耗积分 · 满级 ${UP_MAX} 级 · 每级 攻击 +4 / 生命 +15 / 减伤 2 · 升级可解锁更多武器、装备与技能`;
+  syncPoints();
+}
+/* 装备变化后同步战斗中已存在的血量上限 */
+function syncHeroPower() {
+  const nh = 100 + level * 15 + gearBonus().hp + gearBonus().hp;
+  heroMaxHp = nh;
+  heroHp = Math.min(heroHp, heroMaxHp);
+  updateHp();
+}
+
 /* 四项属性按档位递增（攻击 / 防御 / 生命 / 暴击），数值参照同类皮肤面板量级 */
 function skinStats(s) {
   const t = s.tier;
@@ -1434,7 +1758,7 @@ function buyUpgrade() {
   if (coins < cost) { showToast(`积分不足，还需 ${cost - coins} 积分`); return; }
   coins -= cost;
   level++;
-  heroMaxHp = 100 + level * 15;
+  heroMaxHp = 100 + level * 15 + gearBonus().hp;
   heroHp = Math.min(heroMaxHp, heroHp + 15);
   updateHp();
   saveProgress();
@@ -1819,7 +2143,7 @@ function monsterAttack() {
   if (gameOver || busy) return;
   monEl.classList.remove("attack"); void monEl.offsetWidth; monEl.classList.add("attack");
   setTimeout(() => monEl.classList.remove("attack"), 360);
-  const dmg = Math.max(2, (8 + Math.floor((stage - 1) / 2) * 3) - level * 2);
+  const dmg = Math.max(2, (8 + Math.floor((stage - 1) / 2) * 3) - level * 2 - gearBonus().def);
   heroHp = Math.max(0, heroHp - dmg);
   heroEl.classList.remove("hurt"); void heroEl.offsetWidth; heroEl.classList.add("hurt");
   setTimeout(() => heroEl.classList.remove("hurt"), 340);
@@ -1873,7 +2197,7 @@ function heroAttack() {
   combo++;
   comboEl.textContent = combo;
   const crit = combo >= 10;
-  const dmg = 10 + Math.min(combo, 12) * 2 + (crit ? 6 : 0) + level * 4;
+  const dmg = 10 + Math.min(combo, 12) * 2 + (crit ? 6 : 0) + level * 4 + gearBonus().atk;
   const strikeDist = computeStrikeDist();
   const fromFar = heroOffset < strikeDist * .45;
   const startX = heroOffset;
@@ -1965,7 +2289,7 @@ function endGame(win) {
   document.getElementById("endOverlay").classList.add("open");
 }
 function restart() {
-  stage = 1; heroMaxHp = 100 + level * 15; heroHp = heroMaxHp; combo = 0; wordIdx = 0; pos = 0;
+  stage = 1; heroMaxHp = 100 + level * 15 + gearBonus().hp; heroHp = heroMaxHp; combo = 0; wordIdx = 0; pos = 0;
   gameOver = false; busy = false;
   comboEl.textContent = "0";
   document.getElementById("endOverlay").classList.remove("open");
@@ -2002,6 +2326,7 @@ function renderHomeMeta() {
   document.getElementById("homeStage").textContent = maxUnlocked;
   document.getElementById("homeLevel").textContent = "LV." + level;
   document.getElementById("homeSkins").textContent = unlocked.size;
+  document.getElementById("homeSkinsTotal").textContent = SKINS.length;
   syncPoints();
 }
 function showHome() {
@@ -2024,6 +2349,7 @@ function openPanel(name) {
     skin:    () => { renderSkinGrid(); document.getElementById("skinOverlay").classList.add("open"); },
     stage:   () => { renderStages(); document.getElementById("stageOverlay").classList.add("open"); },
     upgrade: () => { renderUpgrades(); document.getElementById("upgradeOverlay").classList.add("open"); },
+    hero:    () => { renderChar(); document.getElementById("heroOverlay").classList.add("open"); },
     sign:    () => { renderSign(); document.getElementById("signOverlay").classList.add("open"); }
   };
   if (acts[name]) acts[name]();
@@ -2062,6 +2388,8 @@ document.addEventListener("keydown", e => {
 
 /* 面板事件 */
 document.getElementById("skinBtn").addEventListener("click", () => { renderSkinGrid(); document.getElementById("skinOverlay").classList.add("open"); });
+document.getElementById("heroBtn").addEventListener("click", () => { renderChar(); document.getElementById("heroOverlay").classList.add("open"); });
+document.getElementById("closeHero").addEventListener("click", () => document.getElementById("heroOverlay").classList.remove("open"));
 document.getElementById("closeSkin").addEventListener("click", () => document.getElementById("skinOverlay").classList.remove("open"));
 document.getElementById("closeAd").addEventListener("click", closeAd);
 document.getElementById("payBtn").addEventListener("click", openPayConfirm);
@@ -2073,19 +2401,38 @@ document.getElementById("stageBtn").addEventListener("click", () => { renderStag
 document.getElementById("closeStage").addEventListener("click", () => document.getElementById("stageOverlay").classList.remove("open"));
 document.getElementById("closeUpgrade").addEventListener("click", () => document.getElementById("upgradeOverlay").classList.remove("open"));
 document.getElementById("upBuyBtn").addEventListener("click", buyUpgrade);
+
+/* 人物面板事件 */
+document.querySelectorAll(".char-tab").forEach(b => b.addEventListener("click", () => {
+  charTab = b.dataset.tab; charSel = null; renderChar();
+}));
+document.getElementById("charUpBtn").addEventListener("click", () => {
+  if (level >= UP_MAX) return;
+  const c = upCost();
+  if (coins < c) { showToast(`积分不足，还需 ${c - coins} 积分`); return; }
+  buyUpgrade(); syncHeroPower(); renderChar();
+});
+document.getElementById("charOffBtn").addEventListener("click", () => {
+  if (charTab === "skill") { showToast("技能无需卸下"); return; }
+  const first = GEAR[charTab][0];
+  if (equipped[charTab] === first.id) { showToast("当前未装备任何" + (charTab === "weapon" ? "武器" : "防具")); return; }
+  equipped[charTab] = first.id; charSel = null; saveGear(); syncHeroPower(); renderChar();
+  showToast(`已卸下，恢复「${first.name}」`);
+});
+
 document.getElementById("signBtnOpen").addEventListener("click", () => { renderSign(); document.getElementById("signOverlay").classList.add("open"); });
 document.getElementById("closeSign").addEventListener("click", () => document.getElementById("signOverlay").classList.remove("open"));
 document.getElementById("signBtn").addEventListener("click", doSign);
 document.getElementById("restartTopBtn").addEventListener("click", restart);
 [document.getElementById("skinOverlay"), document.getElementById("adOverlay"),
  document.getElementById("upgradeOverlay"), document.getElementById("signOverlay"),
- document.getElementById("stageOverlay")
+ document.getElementById("stageOverlay"), document.getElementById("heroOverlay")
 ].forEach(ov => {
   ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); });
 });
 document.getElementById("payOverlay").addEventListener("click", e => { if (e.target.id === "payOverlay") document.getElementById("payOverlay").classList.remove("open"); });
 
-heroMaxHp = 100 + level * 15;
+heroMaxHp = 100 + level * 15 + gearBonus().hp;
 heroHp = heroMaxHp;
 syncPoints();
 renderUpgrades();
