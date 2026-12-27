@@ -170,13 +170,16 @@
   .hero.hurt svg { filter: drop-shadow(0 0 6px rgba(228,104,93,.7)); }
 
   /* 命中特效：一记干净刀光 + 短促白闪，不旋转、不加杂色 */
-  .slash { position: absolute; width: 150px; height: 96px; pointer-events: none; z-index: 6; }
+  .slash {
+    position: absolute; width: 220px; height: 190px; pointer-events: none; z-index: 6;
+    filter: drop-shadow(0 0 12px rgba(255,190,110,.9)) drop-shadow(0 0 24px rgba(255,110,40,.45));
+  }
   .slash svg { width: 100%; height: 100%; overflow: visible; }
-  .slash.go { animation: slashGo .24s cubic-bezier(.2,.7,.3,1) both; }
+  .slash.go { animation: slashGo .3s cubic-bezier(.2,.7,.3,1) both; }
   @keyframes slashGo {
-    0%   { opacity: 0; transform: scale(.86); }
-    20%  { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(1.05); }
+    0%   { opacity: 0; transform: scale(.84) rotate(-5deg); }
+    22%  { opacity: 1; transform: scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: scale(1.08) rotate(4deg); }
   }
   .impact {
     position: absolute; width: 84px; height: 84px;
@@ -877,7 +880,7 @@
     20% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
     100% { opacity: 0; transform: translate(-50%, -40px) scale(1); }
   }
-  .slash.trail { opacity: .5; }
+  .slash.trail { opacity: .42; }
 </style>
 </head>
 <body>
@@ -921,7 +924,7 @@
         <span>每日签到<em>领取积分</em></span>
       </button>
     </div>
-    <div class="home-foot">顺鲤成章 v1.6 · 十关旅程 · 打字即指令</div>
+    <div class="home-foot">顺鲤成章 v1.7 · 十关旅程 · 打字即指令</div>
   </div>
 </div>
 <div class="frame game-view hidden" id="gameView">
@@ -2373,42 +2376,61 @@ function resetHeroPos() {
   const s = SKINS.find(x => x.id === currentSkin);
   if (s) setWeapon(s, 0);
 }
-function slashArt(c, thrust) {
-  return thrust
-    ? `<path d="M12 48 L140 48" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="round" opacity=".35"/>
-       <path d="M14 48 L138 48" fill="none" stroke="#f6a83f" stroke-width="8" stroke-linecap="round" opacity=".85"/>
-       <path d="M18 48 L134 48" fill="none" stroke="#fffdf8" stroke-width="2.8" stroke-linecap="round"/>
-       <path d="M22 56 L128 56" fill="none" stroke="${c}" stroke-width="2" opacity=".55"/>
-       <path d="M126 40 L142 48 L126 56 Z" fill="#fffdf8" opacity=".95"/>`
-    : `<path d="M14 82 Q72 6 138 26" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="round" opacity=".35"/>
-       <path d="M14 82 Q72 6 138 26" fill="none" stroke="#f6a83f" stroke-width="8" stroke-linecap="round" opacity=".85"/>
-       <path d="M20 80 Q74 16 134 32" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round"/>
-       <path d="M30 86 Q80 28 132 42" fill="none" stroke="${c}" stroke-width="2.2" opacity=".55"/>
-       <path d="M24 74 Q70 20 120 34" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".8"/>`;
+let fxSeq = 0;
+/* 参考图：一道放大弧形刀光 —— 橙红外晕 / 橙金主体 / 白色亮芯，两端渐隐，弧上带星状火花 */
+function slashArt(c, thrust, gid) {
+  const defs = `<defs><linearGradient id="${gid}" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#fffaf0" stop-opacity="0"/>
+    <stop offset=".18" stop-color="#fffaf0" stop-opacity=".8"/>
+    <stop offset=".62" stop-color="#ffffff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fffaf0" stop-opacity="0"/>
+  </linearGradient></defs>`;
+  if (thrust) {
+    return defs + `
+      <path d="M8 95 L212 95" fill="none" stroke="#ff7a2e" stroke-width="30" stroke-linecap="round" opacity=".18"/>
+      <path d="M10 95 L210 95" fill="none" stroke="#ff9f45" stroke-width="16" stroke-linecap="round" opacity=".42"/>
+      <path d="M14 95 L206 95" fill="none" stroke="#ffc46a" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+      <path d="M18 95 L202 95" fill="none" stroke="url(#${gid})" stroke-width="7" stroke-linecap="round"/>
+      <path d="M184 79 L214 95 L184 111 Z" fill="#fffaf0" opacity=".95"/>
+      <path d="M52 112 l3 -8 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 Z" fill="#fff" opacity=".9"/>
+      <path d="M132 78 l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 Z" fill="#fff" opacity=".8"/>`;
+  }
+  const d = "M16 168 C52 62 132 12 210 36";
+  return defs + `
+    <path d="${d}" fill="none" stroke="#ff7a2e" stroke-width="30" stroke-linecap="round" opacity=".18"/>
+    <path d="${d}" fill="none" stroke="#ff9f45" stroke-width="16" stroke-linecap="round" opacity=".42"/>
+    <path d="${d}" fill="none" stroke="#ffc46a" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+    <path d="${d}" fill="none" stroke="url(#${gid})" stroke-width="7" stroke-linecap="round"/>
+    <path d="M30 150 C64 70 132 26 196 44" fill="none" stroke="#ffdca0" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+    <path d="M62 46 l4 -11 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 Z" fill="#fffaf0" opacity=".95"/>
+    <path d="M168 34 l3 -8 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 Z" fill="#fff" opacity=".9"/>
+    <path d="M118 104 l2.5 -7 2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 Z" fill="#fff" opacity=".8"/>
+    <circle cx="196" cy="44" r="3" fill="#fff" opacity=".9"/>`;
 }
 function slashSVG(s) {
   const c = "#ef9a45";
   const thrust = ["spear", "icespear", "firespear", "lance", "arrow"].indexOf(s.weapon) >= 0;
-  return `<svg viewBox="0 0 150 96">${slashArt(c, thrust)}</svg>`;
+  const gid = "fxg" + (++fxSeq);
+  return `<svg viewBox="0 0 220 190">${slashArt(c, thrust, gid)}</svg>`;
 }
 function slashEffect(s) {
   const ar = arena.getBoundingClientRect(), mr = monEl.getBoundingClientRect();
-  const x = mr.left - ar.left + mr.width / 2 - 75;
-  const y = mr.top - ar.top + mr.height / 2 - 48;
+  const x = mr.left - ar.left + mr.width / 2 - 110;
+  const y = mr.top - ar.top + mr.height / 2 - 108;
   const el = document.createElement("div");
   el.className = "slash go";
   el.style.left = x + "px"; el.style.top = y + "px";
   el.innerHTML = slashSVG(s);
   arena.appendChild(el);
-  setTimeout(() => el.remove(), 280);
+  setTimeout(() => el.remove(), 340);
   /* 第二层拖尾刀光，稍晚出现，营造挥击残影 */
   const trail = document.createElement("div");
   trail.className = "slash go trail";
-  trail.style.left = (x - 8) + "px"; trail.style.top = (y + 6) + "px";
-  trail.style.animationDelay = "70ms";
+  trail.style.left = (x - 12) + "px"; trail.style.top = (y + 8) + "px";
+  trail.style.animationDelay = "80ms";
   trail.innerHTML = slashSVG(s);
   arena.appendChild(trail);
-  setTimeout(() => trail.remove(), 380);
+  setTimeout(() => trail.remove(), 440);
 }
 function spawnSparks(x, y, count, scale) {
   const cols = ["#fff6df", "#ffd27a", "#f28c3c", "#fffdf8"];
@@ -2454,7 +2476,7 @@ function impactEffect(s) {
   </svg>`;
   arena.appendChild(el);
   setTimeout(() => el.remove(), 320);
-  spawnSparks(cx, cy, 12, 1);
+  spawnSparks(cx, cy, 16, 1.1);
   spawnWave(cx, cy, 1, 0);
   spawnWave(cx, cy, 1.35, 110);
 }
@@ -2525,19 +2547,19 @@ function ultWord(text) {
 }
 function ultImpact(s, dmg) {
   const ar = arena.getBoundingClientRect(), mr = monEl.getBoundingClientRect();
-  const x = mr.left - ar.left + mr.width / 2 - 75;
-  const y = mr.top - ar.top + mr.height / 2 - 48;
+  const x = mr.left - ar.left + mr.width / 2 - 110;
+  const y = mr.top - ar.top + mr.height / 2 - 108;
   const cx = mr.left - ar.left + mr.width / 2, cy = mr.top - ar.top + mr.height * .45;
   [-26, -9, 10, 27].forEach((ang, i) => {
     setTimeout(() => {
       const wrap = document.createElement("div");
-      wrap.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:150px;height:96px;z-index:6;pointer-events:none;transform:rotate(${ang}deg)`;
+      wrap.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:220px;height:190px;z-index:6;pointer-events:none;transform:rotate(${ang}deg)`;
       const e = document.createElement("div");
       e.className = "slash go" + (i % 2 ? " trail" : "");
       e.style.left = "0px"; e.style.top = "0px";
       e.innerHTML = slashSVG(s);
       wrap.appendChild(e); arena.appendChild(wrap);
-      setTimeout(() => wrap.remove(), 420);
+      setTimeout(() => wrap.remove(), 480);
       spawnSparks(cx, cy, 10, 1.4);
       spawnWave(cx, cy, 1.5 + i * .3, 0);
     }, i * 90);
