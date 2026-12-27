@@ -664,16 +664,20 @@
   .hex.locked .hex-in { background: linear-gradient(160deg,#d8cdb8,#b9ab91); color: #7d7364; }
   .hex.locked svg { stroke: #6e6558; }
   .hex.equipped .hex-in { background: linear-gradient(160deg,#ffe6ad,#f5b95b); }
-  .hex.equipped::after {
-    content: "✓"; position: absolute; right: 8px; bottom: 6px; z-index: 2;
+  .hex-cell { position: relative; width: 66px; height: 72px; }
+  .hex-cell > .hex { position: absolute; inset: 0; }
+  .hex-eq {
+    position: absolute; right: -1px; bottom: 2px; z-index: 3;
     width: 17px; height: 17px; border-radius: 50%; background: #3f9c53; color: #fff;
     font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center;
-    clip-path: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25);
   }
   .hex.sel { filter: drop-shadow(0 0 0 #df6f24); }
   .hex.sel .hex-in { box-shadow: inset 0 0 0 3px #df6f24; }
-  .hex-lv { position: absolute; top: 1px; left: 50%; transform: translateX(-50%); z-index: 2;
-            font-size: 9px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px #3b2712; }
+  .hex-lv { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); z-index: 3;
+            font-size: 9px; font-weight: 900; color: #fff; white-space: nowrap;
+            padding: 1px 6px; border-radius: 999px; background: #7a5c34; border: 1px solid #f3dfae;
+            box-shadow: 0 1px 3px rgba(60,40,20,.25); }
   .char-info {
     flex: 1; min-height: 128px; margin: 12px 34px 0 0; padding: 12px 14px;
     border: 1px solid #e6d2ac; border-radius: 12px; background: #fffaf0;
@@ -705,11 +709,68 @@
     clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%);
   }
   .char-note { margin-top: 9px; padding-right: 34px; font-size: 11px; color: #9c8a6e; line-height: 1.5; }
+  /* 兵器谱：货币、升级对比卡、购买/升级按钮 */
+  .gem-pill {
+    display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 6px;
+    border: 2px solid #6fb7d8; border-radius: 999px; background: linear-gradient(180deg,#f0fbff,#dcf2fb);
+    font-size: 13px; font-weight: 800; color: #1f6f96; font-variant-numeric: tabular-nums;
+  }
+  .gem-icon {
+    width: 20px; height: 20px; border-radius: 50%; flex: none;
+    background: radial-gradient(circle at 35% 30%, #e9ffff, #6ec8ec 60%, #2f90bd);
+    border: 1.5px solid #2b87b2; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; color: #fff; font-weight: 900;
+  }
+  .pill-plus {
+    width: 18px; height: 18px; border-radius: 50%; border: none; cursor: pointer;
+    background: #2f90bd; color: #fff; font-size: 14px; font-weight: 900; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .pill-plus:hover { background: #1f6f96; }
+  .char-shop-title { margin-right: auto; font-size: 14px; font-weight: 900; color: #8c5a16; letter-spacing: .08em; }
+  .char-shop-title small { display: block; font-size: 10px; font-weight: 600; color: #b0936d; letter-spacing: 0; margin-top: 2px; }
+  .hex-price { color: #ffd88a; font-size: 9px; }
+  .char-info .ci-card {
+    border: 1px solid #e6d2ac; border-radius: 10px; background: linear-gradient(180deg,#fffdf6,#fbf0d8);
+    padding: 8px 10px 9px; margin-bottom: 10px;
+  }
+  .ci-pair { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .ci-ico {
+    width: 54px; height: 54px; border: 2px solid #b98b45; border-radius: 9px; position: relative;
+    background: linear-gradient(160deg,#3d2c1b,#59401f); display: flex; align-items: center; justify-content: center;
+  }
+  .ci-ico svg { width: 34px; height: 34px; stroke: #8fdcf3; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ci-ico.next { box-shadow: 0 0 0 3px rgba(223,111,36,.18); }
+  .ci-ico .ci-icolv { position: absolute; top: -7px; right: -7px; background: #df6f24; color: #fff;
+    font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 999px; }
+  .ci-arrow { font-size: 24px; font-weight: 900; color: #4fae5c; text-shadow: 0 1px 0 #fff; }
+  .ci-stats { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+  .ci-stat {
+    flex: 1; min-width: 130px; display: flex; align-items: center; gap: 5px; padding: 4px 9px;
+    border-radius: 999px; background: rgba(160,120,60,.16); font-size: 12px; font-weight: 800; color: #8a6a42;
+  }
+  .ci-stat b { color: #6c441c; font-variant-numeric: tabular-nums; }
+  .ci-stat i { font-style: normal; color: #b0a184; margin: 0 2px; }
+  .ci-stat b.up { color: #3f9c53; }
+  .char-gem {
+    padding: 10px 18px; cursor: pointer; border: 2px solid #b83a67; border-radius: 10px;
+    background: linear-gradient(180deg,#f3769e,#d63a70); color: #fff;
+    font-size: 14px; font-weight: 900; letter-spacing: .04em; white-space: nowrap;
+    clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0 50%);
+  }
+  .char-gem:disabled { opacity: .5; cursor: not-allowed; }
+  @media (max-width: 780px) {
+    .char-top { flex-wrap: wrap; gap: 6px; padding-right: 34px; }
+    .char-shop-title { width: 100%; }
+    .char-gem { padding: 9px 10px; font-size: 12px; }
+    .ci-stat { min-width: 110px; font-size: 11px; }
+  }
   @media (max-width: 780px) {
     .char-main { grid-template-columns: 1fr; }
     .char-left { min-height: 340px; }
     .char-right { min-height: 0; }
     .char-grid { grid-template-columns: repeat(3, 58px); }
+    .hex-cell { width: 58px; height: 64px; }
     .hex { width: 58px; height: 64px; }
     .hex-in { width: 52px; height: 58px; }
   }
@@ -741,7 +802,7 @@
       </button>
       <button class="home-entry" data-panel="hero">
         <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        <span>人物<em>武器 · 装备 · 技能</em></span>
+        <span>兵器谱<em>武器 · 盾甲 · 可购买升级</em></span>
       </button>
       <button class="home-entry" data-panel="stage">
         <svg viewBox="0 0 24 24"><path d="M5 21V4m0 1c4-3 8 3 14 0v9c-6 3-10-3-14 0"/><path d="M3 21h4"/></svg>
@@ -756,7 +817,7 @@
         <span>每日签到<em>领取积分</em></span>
       </button>
     </div>
-    <div class="home-foot">顺鲤成章 v1.0 · 十关旅程 · 由普通人到齐天大圣</div>
+    <div class="home-foot">顺鲤成章 v1.2 · 十关旅程 · 兵器谱可购可升</div>
   </div>
 </div>
 <div class="frame game-view hidden" id="gameView">
@@ -884,6 +945,8 @@
   <div class="char-modal">
     <button class="close char-close" id="closeHero">×</button>
     <div class="char-top">
+      <div class="char-shop-title">兵器谱<small>可购买 · 可升级 · 真实加成</small></div>
+      <div class="gem-pill" title="钻石：看广告或击败强怪获得"><span class="gem-icon">◆</span><b class="gem-val">0</b><button class="pill-plus" id="gemPlus" title="看广告 +1 钻石">+</button></div>
       <div class="coin-pill" title="积分"><span class="coin-icon">分</span><b class="point-val">0</b></div>
       <div class="char-lvpill" id="charLvTop">Lv.0 / 10</div>
     </div>
@@ -904,7 +967,8 @@
           <div class="char-grid" id="charGrid"></div>
           <div class="char-info" id="charInfo"></div>
           <div class="char-bottom">
-            <button class="char-up" id="charUpBtn">金币升级 <span class="cu-cost" id="charUpCost">10</span></button>
+            <button class="char-up" id="charUpBtn">金币购买 <span class="cu-cost">20</span></button>
+            <button class="char-gem" id="charGemBtn">钻石购买 1</button>
             <button class="char-off" id="charOffBtn">卸 下</button>
           </div>
           <div class="char-note" id="charNote"></div>
@@ -1109,82 +1173,147 @@ const GICON = {
   fish:   '<path d="M3 12c4-4 9-5 13-3l4-3-1 6 1 6-4-3c-4 2-9 1-13-3z"/><circle cx="15" cy="11" r=".8" fill="currentColor"/>',
   fire:   '<path d="M12 3c3 4 5 6 5 9a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-2 0-5 1-8z"/>',
   smash:  '<path d="M4 20L18 6"/><path d="M14 3l7 7"/><path d="M3 12l4 4M8 7l4 4"/>',
+  hongying: '<path d="M4 20L17.5 6.5"/><path d="M15 2.5L21.5 9 18.5 10 13 4.5z"/><path d="M14.5 7.5c-1.6 1-2.6 2.2-3.2 3.8 1.6.5 2.8 1.5 3.8 3.1.6-1.6 1.6-2.8 3.2-3.3-1.5-1-2.5-2.2-3.8-3.6z"/>',
+  shield:  '<path d="M12 2l8 3v6c0 5-3.2 8.5-8 11-4.8-2.5-8-6-8-11V5z"/><path d="M12 6v11M8 11h8"/>',
   lock:   '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.2"/>'
 };
-/* lv = 需要的角色等级；atk/hp/def 为装备后真实生效的战斗加成 */
+/* ===== 兵器谱：武器 / 盾甲 / 技能，可购买、可升级，属性真实生效 =====
+   lv = 需要的角色等级；price = 购买积分；step = 每升一级的属性增量；最高 Lv.5 */
+const GEAR_MAX_LV = 5;
 const GEAR = {
   weapon: [
-    { id:"fist",     name:"本真拳脚",     lv:0, atk:0,  icon:"fist",    desc:"一拳一脚，干净利落，不假外物" },
-    { id:"qingfeng", name:"青锋长剑",     lv:1, atk:6,  icon:"sword",   desc:"剑走轻灵，每一次出手都更锋利" },
-    { id:"shemao",    name:"丈八蛇矛",     lv:2, atk:12, icon:"spear",   desc:"矛出如龙，直刺破甲" },
-    { id:"longdan",   name:"龙胆亮银枪",   lv:4, atk:22, icon:"lance",   desc:"银枪一点，寒光先至" },
-    { id:"qinglong",  name:"青龙偃月刀",   lv:6, atk:34, icon:"guandao", desc:"刀势沉雄，横扫千军" },
-    { id:"jinggu",    name:"如意金箍棒",   lv:9, atk:52, icon:"staff",   desc:"重棍当头，一棒定山河" }
+    { id:"fist",     name:"本真拳脚",     lv:0, price:0,   atk:0,  step:0,  icon:"fist",     desc:"一拳一脚，干净利落，不假外物" },
+    { id:"qingfeng", name:"青锋长剑",     lv:1, price:20,  atk:4,  step:3,  icon:"sword",    desc:"剑走轻灵，每一次出手都更锋利" },
+    { id:"hongying", name:"红缨枪",       lv:2, price:60,  atk:8,  step:4,  icon:"hongying", desc:"红缨抖动，一枪直取要害" },
+    { id:"shemao",   name:"丈八蛇矛",     lv:3, price:150, atk:14, step:5,  icon:"spear",    desc:"矛出如龙，直刺破甲" },
+    { id:"qinglong", name:"青龙偃月刀",   lv:5, price:350, atk:24, step:7,  icon:"guandao",  desc:"刀势沉雄，横扫千军" },
+    { id:"jinggu",   name:"如意金箍棒",   lv:8, price:800, atk:38, step:10, icon:"staff",    desc:"重棍当头，一棒定山河" }
   ],
   gear: [
-    { id:"cloth",   name:"粗布衣",   lv:0, hp:0,   def:0, icon:"cloth",  desc:"轻装上路，行动自若" },
-    { id:"xuanjia", name:"玄铁甲",   lv:1, hp:20,  def:1, icon:"armor",  desc:"玄铁覆身，硬扛一击" },
-    { id:"jinlin",  name:"锦鳞甲",   lv:3, hp:45,  def:2, icon:"scale",  desc:"鳞片层叠，刀枪难入" },
-    { id:"longpao",  name:"龙纹战袍", lv:5, hp:75,  def:4, icon:"robe",   desc:"金线龙纹，气血绵长" },
-    { id:"qitian",  name:"齐天战衣", lv:7, hp:110, def:6, icon:"gold",   desc:"黑金火焰纹，刀火不侵" },
-    { id:"bumei",    name:"不灭金身", lv:9, hp:160, def:9, icon:"aura",   desc:"金刚不坏，万法难伤" }
+    { id:"cloth",     name:"粗布衣",   lv:0, price:0,   hp:0,   def:0, hpStep:0,  defStep:0, icon:"cloth",  desc:"轻装上路，行动自若" },
+    { id:"tengdun",   name:"藤木盾",   lv:1, price:20,  hp:15,  def:1, hpStep:10, defStep:1, icon:"shield", desc:"藤编木盾，替你挡下第一击" },
+    { id:"xuantiedun",name:"玄铁盾",   lv:2, price:60,  hp:35,  def:2, hpStep:18, defStep:1, icon:"shield", desc:"玄铁为面，硬扛怪物前摇重击" },
+    { id:"xuanjia",   name:"玄铁甲",   lv:4, price:150, hp:60,  def:4, hpStep:25, defStep:2, icon:"armor",  desc:"重甲覆身，气血更厚" },
+    { id:"longlundun",name:"龙鳞盾",   lv:6, price:350, hp:90,  def:6, hpStep:35, defStep:2, icon:"shield", desc:"龙鳞层叠，刀枪难入" },
+    { id:"bumei",     name:"不灭金身", lv:9, price:800, hp:130, def:9, hpStep:50, defStep:3, icon:"aura",   desc:"金刚不坏，万法难伤" }
   ],
   skill: [
-    { id:"shenglong", name:"升龙击", lv:0, cd:12, icon:"dragon", desc:"将敌军击飞；如果你接攻击足够快，可以达成连击效果" },
-    { id:"xuanfeng",  name:"旋风斩", lv:1, cd:10, icon:"whirl",  desc:"旋身卷起花旋风，扫击身前之敌" },
-    { id:"yueli",     name:"跃鲤斩", lv:3, cd:9,  icon:"fish",   desc:"如锦鲤出水，一跃一斩，出手更快" },
-    { id:"longyin",   name:"龙吟破", lv:5, cd:8,  icon:"dragon", desc:"龙吟震野，一击贯穿护甲" },
-    { id:"fenghuo",   name:"风火轮", lv:7, cd:7,  icon:"fire",   desc:"踏火而行，连击不断" },
-    { id:"qitianbang",name:"齐天一棒",lv:9, cd:6,  icon:"smash",  desc:"当头一棒，威力冠绝全场" }
+    { id:"shenglong", name:"升龙击", lv:0, price:0, cd:12, icon:"dragon", desc:"将敌军击飞；如果你接攻击足够快，可以达成连击效果" },
+    { id:"xuanfeng",  name:"旋风斩", lv:1, price:0, cd:10, icon:"whirl",  desc:"旋身卷起花旋风，扫击身前之敌" },
+    { id:"yueli",     name:"跃鲤斩", lv:3, price:0, cd:9,  icon:"fish",   desc:"如锦鲤出水，一跃一斩，出手更快" },
+    { id:"longyin",   name:"龙吟破", lv:5, price:0, cd:8,  icon:"dragon", desc:"龙吟震野，一击贯穿护甲" },
+    { id:"fenghuo",   name:"风火轮", lv:7, price:0, cd:7,  icon:"fire",   desc:"踏火而行，连击不断" },
+    { id:"qitianbang",name:"齐天一棒",lv:9, price:0, cd:6, icon:"smash",  desc:"当头一棒，威力冠绝全场" }
   ]
 };
 let charTab = "weapon";
 let charSel = null;                       // 当前查看的格子（null = 已装备的那个）
 let equipped = { weapon:"fist", gear:"cloth", skill:"shenglong" };
+let owned = { fist:true, cloth:true };      // 已购买的兵器
+let gearLv = { fist:1, cloth:1 };           // 每件兵器的强化等级
+let gems = 0;                              // 钻石：看广告 / 击败强怪获得
 try {
   const gv = JSON.parse(localStorage.getItem("shunli_gear") || "null");
   if (gv) for (const k of Object.keys(equipped)) if (gv[k] && GEAR[k].some(x => x.id === gv[k])) equipped[k] = gv[k];
+  const sv = JSON.parse(localStorage.getItem("shunli_shop") || "null");
+  if (sv) { if (sv.owned) Object.assign(owned, sv.owned); if (sv.lv) Object.assign(gearLv, sv.lv); }
+  const pg = JSON.parse(localStorage.getItem("shunli_progress") || "null");
+  if (pg) gems = Number(pg.gems) || 0;
 } catch (e) {}
+for (const k of ["weapon", "gear"]) if (!owned[equipped[k]]) equipped[k] = GEAR[k][0].id;
 function saveGear() {
   try { localStorage.setItem("shunli_gear", JSON.stringify(equipped)); } catch (e) {}
+}
+function saveShop() {
+  try { localStorage.setItem("shunli_shop", JSON.stringify({ owned: owned, lv: gearLv })); } catch (e) {}
+}
+function syncGems() { document.querySelectorAll(".gem-val").forEach(el => el.textContent = gems); }
+function addGems(n) { gems = Math.max(0, gems + n); syncGems(); saveProgress(); }
+function gearLevelOf(g) { return Math.max(1, Math.min(GEAR_MAX_LV, Number(gearLv[g.id]) || 1)); }
+function isOwned(g, tab) {
+  tab = tab || charTab;
+  return g.price === 0 || (tab === "skill" ? level >= g.lv : !!owned[g.id]);
+}
+function gearStat(g, lv) {
+  return { atk: (g.atk || 0) + (g.step || 0) * (lv - 1),
+           hp:  (g.hp || 0) + (g.hpStep || 0) * (lv - 1),
+           def: (g.def || 0) + (g.defStep || 0) * (lv - 1), cd: g.cd };
 }
 function gearBonus() {
   const w = GEAR.weapon.find(x => x.id === equipped.weapon) || GEAR.weapon[0];
   const a = GEAR.gear.find(x => x.id === equipped.gear) || GEAR.gear[0];
-  return { atk: w.atk, hp: a.hp, def: a.def };
+  const ws = gearStat(w, gearLevelOf(w)), as = gearStat(a, gearLevelOf(a));
+  return { atk: ws.atk, hp: as.hp, def: as.def };
 }
+function gearUpCost(g)  { return Math.max(1, Math.round(g.price * (0.5 + 0.4 * (gearLevelOf(g) - 1)))); }
+function gearGemCost(g) { return Math.max(1, Math.round(g.price / 100)) + (gearLevelOf(g) - 1); }
 function curGearItem() { return GEAR[charTab].find(x => x.id === (charSel || equipped[charTab])) || GEAR[charTab][0]; }
 function gearSVG(icon) { return `<svg viewBox="0 0 24 24">${GICON[icon] || GICON.fist}</svg>`; }
 function renderCharGrid() {
   const box = document.getElementById("charGrid");
   box.innerHTML = "";
   GEAR[charTab].forEach(g => {
-    const locked = level < g.lv;
+    const own = isOwned(g, charTab);
     const eq = equipped[charTab] === g.id;
     const sel = (charSel || equipped[charTab]) === g.id;
+    const cell = document.createElement("div");
+    cell.className = "hex-cell";
     const b = document.createElement("button");
-    b.className = "hex" + (locked ? " locked" : "") + (eq ? " equipped" : "") + (sel ? " sel" : "");
-    b.title = g.name + (locked ? ` · 需要 Lv.${g.lv}` : "");
-    b.innerHTML = `<span class="hex-lv">Lv.${g.lv}</span><span class="hex-in">${gearSVG(locked ? "lock" : g.icon)}</span>`;
+    b.className = "hex" + (own ? "" : " locked") + (eq && own ? " equipped" : "") + (sel ? " sel" : "");
+    const tag = charTab === "skill" ? `Lv.${g.lv}` : own ? `Lv.${gearLevelOf(g)}` : (level < g.lv ? `Lv.${g.lv}` : `${g.price}分`);
+    b.title = `${g.name} · ${own ? (charTab === "skill" ? "已解锁" : `Lv.${gearLevelOf(g)}`) : (level < g.lv ? `需角色 Lv.${g.lv}` : `${g.price} 积分 / ${gearGemCost(g)} 钻石购买`)}`;
+    b.innerHTML = `<span class="hex-in">${gearSVG(own ? g.icon : "lock")}</span>`;
     b.addEventListener("click", () => {
-      if (level < g.lv) { showToast(`需先升至 Lv.${g.lv} 才能解锁「${g.name}」`); return; }
       charSel = g.id;
-      if (!eq) { equipped[charTab] = g.id; saveGear(); syncHeroPower(); }
+      if (own && !eq) { equipped[charTab] = g.id; saveGear(); syncHeroPower(); }
       renderChar();
     });
-    box.appendChild(b);
+    cell.appendChild(b);
+    const lvEl = document.createElement("span");
+    lvEl.className = "hex-lv" + (own ? "" : " hex-price");
+    lvEl.textContent = tag;
+    cell.appendChild(lvEl);
+    if (eq && own) {
+      const eqEl = document.createElement("span");
+      eqEl.className = "hex-eq";
+      eqEl.textContent = "✓";
+      cell.appendChild(eqEl);
+    }
+    box.appendChild(cell);
   });
 }
 function renderCharInfo() {
   const g = curGearItem(), box = document.getElementById("charInfo");
-  const isSkill = charTab === "skill";
-  const cd = isSkill ? `冷却时间 ${g.cd} 秒` : (level < g.lv ? `需要 Lv.${g.lv} 解锁` : "已解锁 · 点击左侧格子装备");
-  const cur = isSkill ? `基础伤害 * ${(3 + level * 0.3).toFixed(1)}`
-            : charTab === "weapon" ? `攻击 +${g.atk}` : `生命 +${g.hp} · 减伤 ${g.def}`;
-  const nxt = isSkill ? `基础伤害 * ${(3 + (level + 1) * 0.3).toFixed(1)}`
-            : `升级后可解锁更强的${charTab === "weapon" ? "武器" : "防具"}`;
-  box.innerHTML = `<h4>${g.name}</h4><div class="ci-cd">${cd}</div><p>${g.desc}</p>` +
-    `<div class="ci-row">本级： <b>${cur}</b></div><div class="ci-row">下一级： <b>${nxt}</b></div>`;
+  const isSkill = charTab === "skill", own = isOwned(g), lv = gearLevelOf(g);
+  const nlv = Math.min(GEAR_MAX_LV, lv + 1);
+  const cur = gearStat(g, lv), nxt = gearStat(g, nlv);
+  let rows, curTxt, nxtTxt;
+  if (isSkill) {
+    rows = `<div class="ci-stat">冷却 <b>${g.cd} 秒</b></div><div class="ci-stat">解锁等级 <b>Lv.${g.lv}</b></div>`;
+    curTxt = `冷却 ${g.cd} 秒`; nxtTxt = "随角色等级解锁更强招式";
+  } else if (charTab === "weapon") {
+    rows = `<div class="ci-stat">攻击 <b>+${cur.atk}</b><i>→</i><b class="up">+${nxt.atk}</b></div>` +
+           `<div class="ci-stat">装备等级 <b>Lv.${lv}</b><i>→</i><b class="up">Lv.${nlv}</b></div>`;
+    curTxt = `攻击 +${cur.atk}`; nxtTxt = `攻击 +${nxt.atk}`;
+  } else {
+    rows = `<div class="ci-stat">减伤 <b>${cur.def}</b><i>→</i><b class="up">${nxt.def}</b></div>` +
+           `<div class="ci-stat">生命 <b>+${cur.hp}</b><i>→</i><b class="up">+${nxt.hp}</b></div>`;
+    curTxt = `减伤 ${cur.def} · 生命 +${cur.hp}`; nxtTxt = `减伤 ${nxt.def} · 生命 +${nxt.hp}`;
+  }
+  const cdline = isSkill ? `冷却时间 ${g.cd} 秒 · 需要 Lv.${g.lv} 解锁`
+    : (!own ? (level < g.lv ? `需要角色 Lv.${g.lv} · 售价 ${g.price} 积分` : `售价 ${g.price} 积分 · 尚未购买`)
+            : (g.price === 0 ? "初始装备 · 无需购买" : `已购买 · Lv.${lv} / ${GEAR_MAX_LV}`));
+  const desc = isSkill ? "技能随角色等级解锁，决定出手的招式与节奏。"
+    : charTab === "weapon" ? "武器的攻击力直接影响每一次敲键出手的伤害，兵器越锋利，打字打怪越快。"
+    : "盾牌与战甲提升生命上限，并逐点抵消怪物每次攻击的伤害，抵御越厚，站得越久。";
+  box.innerHTML =
+    `<div class="ci-card"><div class="ci-pair">` +
+      `<div class="ci-ico">${gearSVG(own ? g.icon : "lock")}</div>` +
+      `<div class="ci-arrow">➜</div>` +
+      `<div class="ci-ico next">${gearSVG(g.icon)}<span class="ci-icolv">Lv.${isSkill ? g.lv : nlv}</span></div>` +
+    `</div><div class="ci-stats">${rows}</div></div>` +
+    `<h4>${g.name}</h4><div class="ci-cd">${cdline}</div><p>${desc}</p>` +
+    `<div class="ci-lv">本级： <b>${curTxt}</b>　下一级： <b>${nxtTxt}</b></div>`;
 }
 function renderCharAttrs() {
   const sk = SKINS.find(x => x.id === currentSkin) || SKINS[0];
@@ -1205,22 +1334,85 @@ function renderChar() {
   document.getElementById("charLv").textContent = `Lv.${level}`;
   document.getElementById("charLvTop").textContent = `Lv.${level} / ${UP_MAX}`;
   document.getElementById("charName").textContent = sk.name;
-  document.getElementById("charTitle").textContent = `${sk.title} · ${skinRank(sk).name} · ${GEAR.weapon.find(x=>x.id===equipped.weapon).name}`;
+  document.getElementById("charTitle").textContent = `${sk.title} · ${skinRank(sk).name} · ${(GEAR.weapon.find(x => x.id === equipped.weapon) || GEAR.weapon[0]).name}`;
   renderCharAttrs();
   renderCharGrid();
   renderCharInfo();
   document.querySelectorAll(".char-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === charTab));
-  const btn = document.getElementById("charUpBtn"), cost = document.getElementById("charUpCost");
-  if (level >= UP_MAX) { btn.disabled = true; btn.innerHTML = "已满级"; }
-  else { btn.disabled = false; btn.innerHTML = `金币升级 <span class="cu-cost" id="charUpCost">${upCost()}</span>`; }
+  const g = curGearItem(), isSkill = charTab === "skill", own = isOwned(g);
+  const eq = equipped[charTab] === g.id, lv = gearLevelOf(g);
+  const btn = document.getElementById("charUpBtn"), gemBtn = document.getElementById("charGemBtn");
+  btn.disabled = false; gemBtn.style.display = "none";
+  if (isSkill) {
+    btn.innerHTML = own ? (eq ? "技能已装备" : "装 备 技 能") : `需 Lv.${g.lv} 解锁`;
+    btn.disabled = eq || !own;
+  } else if (!own) {
+    btn.innerHTML = `金币购买 <span class="cu-cost">${g.price}</span>`;
+    gemBtn.style.display = ""; gemBtn.textContent = `钻石购买 ${gearGemCost(g)}`;
+  } else if (!eq) {
+    btn.innerHTML = "装 备";
+  } else if (g.price === 0) {
+    btn.innerHTML = "初始装备"; btn.disabled = true;
+  } else if (lv >= GEAR_MAX_LV) {
+    btn.innerHTML = "装备已满级"; btn.disabled = true;
+  } else {
+    btn.innerHTML = `金币升级 <span class="cu-cost">${gearUpCost(g)}</span>`;
+    gemBtn.style.display = ""; gemBtn.textContent = `钻石升级 ${gearGemCost(g)}`;
+  }
   document.getElementById("charNote").textContent =
-    `金币升级消耗积分 · 满级 ${UP_MAX} 级 · 每级 攻击 +4 / 生命 +15 / 减伤 2 · 升级可解锁更多武器、装备与技能`;
+    `积分可购买并强化兵器，最高 Lv.${GEAR_MAX_LV} · 武器加伤害、盾甲加生命与减伤，装备后立刻在战斗中生效 · 钻石可看广告或击败强怪获得 · 角色等级升级请在「等级升级」面板进行`;
   syncPoints();
+}
+/* 购买 / 强化 / 装备：金币主按钮 */
+function charPrimaryAction() {
+  const g = curGearItem(), tab = charTab;
+  if (tab === "skill") {
+    if (level < g.lv) { showToast(`需先升至 Lv.${g.lv} 才能解锁「${g.name}」`); return; }
+    equipped.skill = g.id; saveGear(); renderChar(); showToast(`已装备技能「${g.name}」`); return;
+  }
+  if (!isOwned(g, tab)) {
+    if (level < g.lv) { showToast(`需先升至 Lv.${g.lv} 才能购买「${g.name}」`); return; }
+    if (coins < g.price) { showToast(`积分不足，还需 ${g.price - coins} 积分`); return; }
+    addCoins(-g.price); owned[g.id] = true; gearLv[g.id] = 1; equipped[tab] = g.id;
+    saveShop(); saveGear(); syncHeroPower(); renderChar();
+    showToast(`已用 ${g.price} 积分购买并装备「${g.name}」`); return;
+  }
+  if (equipped[tab] !== g.id) {
+    equipped[tab] = g.id; saveGear(); syncHeroPower(); renderChar();
+    showToast(`已装备「${g.name}」`); return;
+  }
+  if (g.price === 0) { showToast("初始装备无需升级"); return; }
+  const lv = gearLevelOf(g);
+  if (lv >= GEAR_MAX_LV) { showToast("该装备已满级"); return; }
+  const cost = gearUpCost(g);
+  if (coins < cost) { showToast(`积分不足，还需 ${cost - coins} 积分`); return; }
+  addCoins(-cost); gearLv[g.id] = lv + 1; saveShop(); syncHeroPower(); renderChar();
+  showToast(`「${g.name}」升至 Lv.${lv + 1} · 消耗 ${cost} 积分`);
+}
+/* 钻石通道：购买或强化 */
+function charGemAction() {
+  const g = curGearItem(), tab = charTab;
+  if (tab === "skill" || g.price === 0) return;
+  const cost = gearGemCost(g), lv = gearLevelOf(g);
+  if (!isOwned(g, tab)) {
+    if (level < g.lv) { showToast(`需先升至 Lv.${g.lv} 才能购买`); return; }
+    if (gems < cost) { showToast(`钻石不足，还需 ${cost - gems} 钻石（点钻石旁 + 看广告获得）`); return; }
+    addGems(-cost); owned[g.id] = true; gearLv[g.id] = 1; equipped[tab] = g.id;
+    saveShop(); saveGear(); syncHeroPower(); renderChar();
+    showToast(`已用 ${cost} 钻石购买并装备「${g.name}」`); return;
+  }
+  if (lv >= GEAR_MAX_LV) { showToast("该装备已满级"); return; }
+  if (gems < cost) { showToast(`钻石不足，还需 ${cost - gems} 钻石`); return; }
+  addGems(-cost); gearLv[g.id] = lv + 1; saveShop(); syncHeroPower(); renderChar();
+  showToast(`「${g.name}」升至 Lv.${lv + 1} · 消耗 ${cost} 钻石`);
+}
+function watchGemAd() {
+  showToast("广告播放中…");
+  setTimeout(() => { addGems(1); showToast("观看完成 · +1 钻石"); renderChar(); }, 1200);
 }
 /* 装备变化后同步战斗中已存在的血量上限 */
 function syncHeroPower() {
-  const nh = 100 + level * 15 + gearBonus().hp + gearBonus().hp;
-  heroMaxHp = nh;
+  heroMaxHp = 100 + level * 15 + gearBonus().hp;
   heroHp = Math.min(heroHp, heroMaxHp);
   updateHp();
 }
@@ -1719,10 +1911,11 @@ try {
   }
 } catch (e) {}
 function saveProgress() {
-  try { localStorage.setItem("shunli_progress", JSON.stringify({ coins, level, maxUnlocked, signDay, signLast })); } catch (e) {}
+  try { localStorage.setItem("shunli_progress", JSON.stringify({ coins, level, maxUnlocked, signDay, signLast, gems })); } catch (e) {}
 }
 function syncPoints() {
   document.querySelectorAll(".point-val").forEach(el => el.textContent = coins);
+  syncGems();
 }
 function addCoins(n) {
   coins += n;
@@ -2262,11 +2455,13 @@ function defeatMonster() {
   monEl.classList.add("dead");
   const cfg = stageCfg(), gr = GRADES[cfg.grade], m = getMonster();
   addCoins(gr.pts);
+  const gemGain = gr.pts === 5 ? 2 : 0;
+  if (gemGain) addGems(gemGain);
   let opened = false;
   if (stage < TOTAL_STAGES && stage + 1 > maxUnlocked) {
     maxUnlocked = stage + 1; opened = true; saveProgress();
   }
-  showToast(`击败 ${m.name}（${gr.label}）· +${gr.pts} 积分${opened ? ` · 解锁第 ${stage + 1} 关` : ""}`);
+  showToast(`击败 ${m.name}（${gr.label}）· +${gr.pts} 积分${gemGain ? ` · +${gemGain} 钻石` : ""}${opened ? ` · 解锁第 ${stage + 1} 关` : ""}`);
   const cur = stage;
   setTimeout(() => {
     heroHp = Math.min(heroMaxHp, heroHp + 18);
@@ -2406,12 +2601,9 @@ document.getElementById("upBuyBtn").addEventListener("click", buyUpgrade);
 document.querySelectorAll(".char-tab").forEach(b => b.addEventListener("click", () => {
   charTab = b.dataset.tab; charSel = null; renderChar();
 }));
-document.getElementById("charUpBtn").addEventListener("click", () => {
-  if (level >= UP_MAX) return;
-  const c = upCost();
-  if (coins < c) { showToast(`积分不足，还需 ${c - coins} 积分`); return; }
-  buyUpgrade(); syncHeroPower(); renderChar();
-});
+document.getElementById("charUpBtn").addEventListener("click", charPrimaryAction);
+document.getElementById("charGemBtn").addEventListener("click", charGemAction);
+document.getElementById("gemPlus").addEventListener("click", watchGemAd);
 document.getElementById("charOffBtn").addEventListener("click", () => {
   if (charTab === "skill") { showToast("技能无需卸下"); return; }
   const first = GEAR[charTab][0];
