@@ -7,3 +7,6 @@ processed_image_*.png
 generated-images/
 searched-images/
 site/
+
+# 应用发布标记（本地内部文件）
+.wbapp_*.genie
