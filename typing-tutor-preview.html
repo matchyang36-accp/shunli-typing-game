@@ -921,7 +921,7 @@
         <span>每日签到<em>领取积分</em></span>
       </button>
     </div>
-    <div class="home-foot">顺鲤成章 v1.5 · 十关旅程 · 打字即指令</div>
+    <div class="home-foot">顺鲤成章 v1.6 · 十关旅程 · 打字即指令</div>
   </div>
 </div>
 <div class="frame game-view hidden" id="gameView">
@@ -1144,7 +1144,7 @@
 <div class="overlay" id="skinOverlay">
   <div class="modal">
     <div class="modal-head">
-      <div><h2>外观皮肤</h2><p>由普通人到超级厉害的人，共 6 档品质；白起起 30 秒广告，往后逐款翻倍；30 秒起可付费跳过（按品质 ¥1 / 5 / 10 / 15 / 20）· 免费皮肤积分兑换：小恶魔 <b>20</b>、剑士 <b>30</b>、弓箭手 <b>40</b>、双刀客 <b>50</b>（双刀客也可看 <b>2 分钟视频</b> 解锁）</p></div>
+      <div><h2>外观皮肤</h2><p>由普通人到超级厉害的人，共 6 档品质；每款皮肤可看广告（30 秒～10 分钟）或付费跳过（¥1～100）· 免费皮肤积分兑换：小恶魔 <b>20</b>、剑士 <b>30</b>、弓箭手 <b>40</b>、双刀客 <b>50</b>（双刀客也可看 <b>2 分钟视频</b> 解锁）</p></div>
       <button class="close" id="closeSkin">×</button>
     </div>
     <div class="skin-grid" id="skinGrid"></div>
@@ -1239,21 +1239,21 @@ const SKINS = [
   { id:"archer",    name:"弓箭手", title:"青弦",       tier:1,  ad:0,     price:0,  exchange:true, cost:40, color:"#1b2026", accent:"#2fbde0", weapon:"arrow",      desc:"黑影青纹，侧身挽弓，一箭自天际而来" },
   { id:"dualblade", name:"双刀客", title:"白发双刀",   tier:1,  ad:120,   price:0,  exchange:true, cost:50, color:"#1b2026", accent:"#2fbde0", weapon:"twinblade",  desc:"白发青纹，双刀交错，积分兑换或看视频解锁" },
   { id:"baiqi",     name:"白起",   title:"人屠",       tier:2,  ad:30,    price:1,  color:"#2e3238", accent:"#d94336", weapon:"greatsword",desc:"秦将玄甲红缨，宽刃重剑疾步横斩" },
-  { id:"daqiao",    name:"大乔",   title:"沧海之曜",   tier:3,  ad:60,    price:1,  color:"#2e86a8", accent:"#a8e8f0", weapon:"orb",        desc:"海蓝长发贝饰，沧海灯引潮而击" },
-  { id:"xiaoqiao",  name:"小乔",   title:"恋之微风",   tier:4,  ad:120,   price:1,  color:"#d4579b", accent:"#ffc0e0", weapon:"fan",        desc:"双马尾蝶结，团扇卷起花旋风" },
-  { id:"aoyin",     name:"敖隐",   title:"潜龙",       tier:5,  ad:240,   price:5,  color:"#8b2fc9", accent:"#d9b3ff", weapon:"staff",      desc:"紫鳞龙尾，龙首长杖压近重击" },
-  { id:"gongsunli", name:"公孙离", title:"幻舞玲珑",   tier:6,  ad:480,   price:5,  color:"#d8557a", accent:"#ffd0a6", weapon:"umbrella",   desc:"白兔耳枫叶伞，旋身一伞点落" },
-  { id:"aobing",    name:"敖丙",   title:"东海龙子",   tier:7,  ad:960,   price:5,  color:"#9fdff0", accent:"#7fd8f2", weapon:"icehammer",  desc:"白龙角冰蓝长发，双冰晶大锤砸落" },
-  { id:"zhangfei",  name:"张飞",   title:"燕人猛将",   tier:8,  ad:1920,  price:5,  color:"#8c2f2a", accent:"#e2724a", weapon:"lance",      desc:"黑甲红披风，丈八蛇矛直刺" },
-  { id:"nezha",     name:"哪吒",   title:"三坛海会",   tier:9,  ad:3840,  price:10, color:"#e2231a", accent:"#ff9a3d", weapon:"firespear",  desc:"双髻混天绫、风火轮，火尖枪踏火直刺" },
-  { id:"machao",    name:"马超",   title:"锦马超",     tier:10, ad:7680,  price:10, color:"#7f96b8", accent:"#dbeafe", weapon:"lance",      desc:"银盔白袍，长枪挑刺" },
-  { id:"aoguang",   name:"敖光",   title:"东海龙王",   tier:11, ad:15360, price:10, color:"#1c2447", accent:"#f2cf6a", weapon:"staff",      desc:"金角龙纹袍披风，金珠长杖当头镇压" },
-  { id:"huangzhong",name:"黄忠",   title:"老当益壮",   tier:12, ad:30720, price:10, color:"#9a6a2b", accent:"#f2cf6a", weapon:"arrow",      desc:"金甲长弓，一箭定山河" },
-  { id:"zhaoyun",   name:"赵云",   title:"苍天翔龙",   tier:13, ad:61440, price:15, color:"#5b7fa8", accent:"#e6f4ff", weapon:"lance",      desc:"银盔白缨青披风，龙胆亮银枪直刺" },
-  { id:"sunquan",   name:"孙权",   title:"江东之主",   tier:14, ad:122880,price:15, color:"#3f5348", accent:"#c9b88a", weapon:"greatsword", desc:"玄甲金披风，长剑横扫" },
-  { id:"zhugeliang",name:"诸葛亮", title:"卧龙",       tier:15, ad:245760,price:15, color:"#2f5fa8", accent:"#8fd8ff", weapon:"fan",        desc:"纶巾白鹤羽扇，运筹帷幄" },
-  { id:"guanyu",    name:"关羽",   title:"武圣",       tier:16, ad:491520,price:15, color:"#2d7a52", accent:"#9fe0b8", weapon:"guandao",    desc:"绿巾长髯骑赤兔，青龙偃月刀劈落" },
-  { id:"wukong",    name:"孙悟空", title:"齐天大圣",   tier:17, ad:983040,price:20, color:"#f2c230", accent:"#ffd95e", weapon:"staff",      desc:"金发黑金火焰战衣，斜扛金箍棒当头一棒" }
+  { id:"daqiao",    name:"大乔",   title:"沧海之曜",   tier:3,  ad:60,    price:10,  color:"#2e86a8", accent:"#a8e8f0", weapon:"orb",        desc:"海蓝长发贝饰，沧海灯引潮而击" },
+  { id:"xiaoqiao",  name:"小乔",   title:"恋之微风",   tier:4,  ad:60,   price:10,  color:"#d4579b", accent:"#ffc0e0", weapon:"fan",        desc:"双马尾蝶结，团扇卷起花旋风" },
+  { id:"aoyin",     name:"敖隐",   title:"潜龙",       tier:5,  ad:60,   price:10,  color:"#8b2fc9", accent:"#d9b3ff", weapon:"staff",      desc:"紫鳞龙尾，龙首长杖压近重击" },
+  { id:"gongsunli", name:"公孙离", title:"幻舞玲珑",   tier:6,  ad:120,   price:50,  color:"#d8557a", accent:"#ffd0a6", weapon:"umbrella",   desc:"白兔耳枫叶伞，旋身一伞点落" },
+  { id:"aobing",    name:"敖丙",   title:"东海龙子",   tier:7,  ad:300,   price:50,  color:"#9fdff0", accent:"#7fd8f2", weapon:"icehammer",  desc:"白龙角冰蓝长发，双冰晶大锤砸落" },
+  { id:"zhangfei",  name:"张飞",   title:"燕人猛将",   tier:8,  ad:300,  price:50,  color:"#8c2f2a", accent:"#e2724a", weapon:"lance",      desc:"黑甲红披风，丈八蛇矛直刺" },
+  { id:"nezha",     name:"哪吒",   title:"三坛海会",   tier:9,  ad:360,  price:75, color:"#e2231a", accent:"#ff9a3d", weapon:"firespear",  desc:"双髻混天绫、风火轮，火尖枪踏火直刺" },
+  { id:"machao",    name:"马超",   title:"锦马超",     tier:10, ad:600,  price:100, color:"#7f96b8", accent:"#dbeafe", weapon:"lance",      desc:"银盔白袍，长枪挑刺" },
+  { id:"aoguang",   name:"敖光",   title:"东海龙王",   tier:11, ad:600, price:70, color:"#1c2447", accent:"#f2cf6a", weapon:"staff",      desc:"金角龙纹袍披风，金珠长杖当头镇压" },
+  { id:"huangzhong",name:"黄忠",   title:"老当益壮",   tier:12, ad:600, price:70, color:"#9a6a2b", accent:"#f2cf6a", weapon:"arrow",      desc:"金甲长弓，一箭定山河" },
+  { id:"zhaoyun",   name:"赵云",   title:"苍天翔龙",   tier:13, ad:360, price:60, color:"#5b7fa8", accent:"#e6f4ff", weapon:"lance",      desc:"银盔白缨青披风，龙胆亮银枪直刺" },
+  { id:"sunquan",   name:"孙权",   title:"江东之主",   tier:14, ad:600,price:100, color:"#3f5348", accent:"#c9b88a", weapon:"greatsword", desc:"玄甲金披风，长剑横扫" },
+  { id:"zhugeliang",name:"诸葛亮", title:"卧龙",       tier:15, ad:600,price:100, color:"#2f5fa8", accent:"#8fd8ff", weapon:"fan",        desc:"纶巾白鹤羽扇，运筹帷幄" },
+  { id:"guanyu",    name:"关羽",   title:"武圣",       tier:16, ad:600,price:100, color:"#2d7a52", accent:"#9fe0b8", weapon:"guandao",    desc:"绿巾长髯骑赤兔，青龙偃月刀劈落" },
+  { id:"wukong",    name:"孙悟空", title:"齐天大圣",   tier:17, ad:600,price:100, color:"#f2c230", accent:"#ffd95e", weapon:"staff",      desc:"金发黑金火焰战衣，斜扛金箍棒当头一棒" }
 ];
 /* 品质分档：沿用「由普通人到超级厉害的人」的强弱标准，越靠后越强 */
 const SKIN_RANKS = [
@@ -1534,8 +1534,7 @@ function skinStats(s) {
   const t = s.tier;
   return { atk: 12 + t * 3, def: 3 + t, hp: 120 + t * 40, crit: 20 + t * 22 };
 }
-/* 广告时长：从白起 30 秒起，每往后一款皮肤直接翻倍（30 × 2^n）。
-   付费价格：按 6 档品质定价，同档同价 —— 良品 ¥1、珍品 ¥5、史诗 ¥10、传说 ¥15、神话 ¥20。
+/* 广告时长与付费价格：按用户逐款定价（广告 30 秒～10 分钟；付费 ¥1～100）。
    皮肤等级（升级系统）最高 10 级。 */
 const LONG_AD_THRESHOLD = 30; // 30 秒及以上：同步提供付费跳过入口
 function fmtAd(n) {
@@ -1921,7 +1920,7 @@ function openAd(skin) {
   document.getElementById("adTitle").textContent = `观看 ${fmtAd(skin.ad)}广告 · 解锁「${skin.name}」`;
   document.getElementById("adDesc").textContent = skin.exchange
     ? `也可用 ${skin.cost} 积分直接兑换；观看 ${fmtAd(skin.ad)}视频同样可解锁`
-    : `本皮肤需观看 ${skin.ad} 秒（${fmtAd(skin.ad)}）；越往后的皮肤广告逐款翻倍，超长广告加速播放`;
+    : `本皮肤需观看 ${fmtAd(skin.ad)}广告；本款定价固定，超长广告加速播放`;
   const payBox = document.getElementById("adPay");
   const isLong = skin.ad >= LONG_AD_THRESHOLD && !skin.exchange;
   payBox.style.display = isLong ? "flex" : "none";
@@ -1956,7 +1955,7 @@ function openPayConfirm() {
   if (!s) return;
   document.getElementById("payOverlay").classList.add("open");
   document.getElementById("payConfirmText").innerHTML =
-    `支付 <b>¥${s.price}</b> 跳过 <b>${fmtAd(s.ad)}</b>（${s.ad} 秒）广告，直接解锁并装备「<b>${s.name}</b>」皮肤。<br>` +
+    `支付 <b>¥${s.price}</b> 跳过 <b>${fmtAd(s.ad)}</b>广告，直接解锁并装备「<b>${s.name}</b>」皮肤。<br>` +
     `<span style="color:var(--muted);font-size:12px">确认后立即生效。</span>`;
 }
 function finishUnlock(skin, paid) {
