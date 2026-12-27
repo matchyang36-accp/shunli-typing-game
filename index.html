@@ -89,7 +89,7 @@
     pointer-events: none; filter: grayscale(1) brightness(.82);
   }
   .ghost.go { animation: ghostFade .28s ease-out forwards; }
-  @keyframes ghostFade { 0% { opacity: .42; } 100% { opacity: 0; } }
+  @keyframes ghostFade { 0% { opacity: .24; } 100% { opacity: 0; } }
   .hp-row {
     position: absolute; top: 14px; left: 18px; right: 18px;
     display: flex; justify-content: space-between; gap: 22px;
@@ -146,9 +146,9 @@
   .monster-inner { width: 100%; height: 100%; transition: transform .12s ease; }
   .monster.hit .monster-inner { animation: monHit .28s ease; }
   @keyframes monHit {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(12px) scale(.94); filter: brightness(1.45); }
-    60% { transform: translateX(-5px) scale(1.03); }
+    0%,100% { transform: translateX(0) scale(1); }
+    28% { transform: translateX(9px) scale(.97); }
+    65% { transform: translateX(-3px) scale(1.01); }
   }
   .monster.attack .monster-inner { animation: monLunge .34s cubic-bezier(.2,.8,.3,1); }
   /* 出手前摇：略向后蓄力并泛红，不再显示进度条 */
@@ -169,39 +169,44 @@
   }
   .hero.hurt svg { filter: drop-shadow(0 0 6px rgba(228,104,93,.7)); }
 
-  .slash {
-    position: absolute; bottom: 0; left: 0; width: 110px; height: 90px;
-    pointer-events: none; z-index: 6;
-  }
-  .slash svg { width: 100%; height: 100%; }
-  .slash.go { animation: slashGo .34s ease-out forwards; }
+  /* 命中特效：一记干净刀光 + 短促白闪，不旋转、不加杂色 */
+  .slash { position: absolute; width: 150px; height: 96px; pointer-events: none; z-index: 6; }
+  .slash svg { width: 100%; height: 100%; overflow: visible; }
+  .slash.go { animation: slashGo .24s cubic-bezier(.2,.7,.3,1) forwards; }
   @keyframes slashGo {
-    0%   { opacity: 0; transform: translate(-24px, 12px) scale(.55) rotate(-18deg); }
-    30%  { opacity: 1; transform: translate(0,0) scale(1.12) rotate(0); }
-    100% { opacity: 0; transform: translate(14px,-8px) scale(1.3) rotate(10deg); }
+    0%   { opacity: 0; transform: scale(.86); }
+    20%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.05); }
   }
   .impact {
-    position: absolute; left: 0; top: 0; width: 66px; height: 66px;
-    pointer-events: none; z-index: 7;
-    transform: translate(-50%, -50%);
+    position: absolute; width: 84px; height: 84px;
+    pointer-events: none; z-index: 7; transform: translate(-50%, -50%);
   }
-  .impact.go { animation: impactGo .38s ease-out forwards; }
+  .impact svg { width: 100%; height: 100%; }
+  .impact.go { animation: impactGo .3s ease-out forwards; }
   @keyframes impactGo {
-    0%   { opacity: 0; transform: translate(-50%,-50%) scale(.25) rotate(-20deg); }
-    35%  { opacity: 1; transform: translate(-50%,-50%) scale(1.1) rotate(0); }
-    100% { opacity: 0; transform: translate(-50%,-50%) scale(1.65) rotate(18deg); }
+    0%   { opacity: 0; transform: translate(-50%,-50%) scale(.42); }
+    22%  { opacity: 1; transform: translate(-50%,-50%) scale(.9); }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(1.32); }
+  }
+  .arena.hit-shock { animation: hitShock .16s ease-out; }
+  @keyframes hitShock {
+    0%,100% { transform: translate(0,0); }
+    35% { transform: translate(-1.5px, .5px); }
+    70% { transform: translate(1px, -.5px); }
   }
   .dmg {
     position: absolute; font-size: 24px; font-weight: 900; color: #d9483b;
     text-shadow: -1.5px 0 #fff, 1.5px 0 #fff, 0 -1.5px #fff, 0 1.5px #fff, 0 3px 8px rgba(180,50,40,.4);
-    pointer-events: none; z-index: 6; animation: dmgFloat .8s ease-out forwards;
+    pointer-events: none; z-index: 8; animation: dmgFloat .72s ease-out forwards;
   }
   .dmg.crit { font-size: 30px; color: #c2433a; }
   .dmg.player { color: #b8322a; }
   @keyframes dmgFloat {
-    0% { opacity: 0; transform: translate(-50%, 6px) scale(.7); }
-    20% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
-    100% { opacity: 0; transform: translate(-50%, -52px) scale(1); }
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(.85); }
+    12% { opacity: 1; transform: translate(-50%, -8px) scale(1.04); }
+    72% { opacity: 1; transform: translate(-50%, -34px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -48px) scale(1); }
   }
   .stage-badge {
     position: absolute; left: 50%; top: 52px; transform: translateX(-50%);
@@ -817,7 +822,7 @@
         <span>每日签到<em>领取积分</em></span>
       </button>
     </div>
-    <div class="home-foot">顺鲤成章 v1.2 · 十关旅程 · 兵器谱可购可升</div>
+    <div class="home-foot">顺鲤成章 v1.4 · 十关旅程 · 兵器谱可购可升</div>
   </div>
 </div>
 <div class="frame game-view hidden" id="gameView">
@@ -2250,79 +2255,44 @@ function resetHeroPos() {
 }
 function slashEffect(s) {
   const ar = arena.getBoundingClientRect(), mr = monEl.getBoundingClientRect();
-  const x = mr.left - ar.left - 36, y = mr.top - ar.top + 14;
   const el = document.createElement("div");
   el.className = "slash go";
-  el.style.left = x + "px";
-  el.style.top = y + "px";
-  let art = "";
-  if (s.weapon === "spear" || s.weapon === "icespear" || s.weapon === "firespear") {
-    const ice = s.weapon === "icespear", fire = s.weapon === "firespear";
-    art = `<path d="M2 48 L86 42" fill="none" stroke="${s.accent}" stroke-width="${ice?7:8}" stroke-linecap="round"/>
-      <path d="M8 48 L92 42" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round"/>
-      ${ice ? '<path d="M72 22 L82 38 L100 42 L82 48 L72 64 L64 48 L46 42 L64 38 Z" fill="#dff8ff" opacity=".9"/>'
-           : fire ? '<path d="M68 26 Q84 36 74 42 Q92 40 100 42 Q84 48 74 58 Q78 44 68 26 Z" fill="#ff9a3d" opacity=".95"/>' 
-                  : '<path d="M70 28 Q88 40 70 56" fill="none" stroke="#ffb24d" stroke-width="3"/>'}`;
-  } else if (s.weapon === "icehammer") {
-    art = `<path d="M6 74 Q46 6 98 20" fill="none" stroke="#7fd8f2" stroke-width="10" stroke-linecap="round" opacity=".9"/>
-      <path d="M12 76 Q50 18 94 26" fill="none" stroke="#e4fbff" stroke-width="3" stroke-linecap="round"/>
-      <path d="M78 8 L96 14 L100 32 L82 38 L70 24 Z" fill="#b8f0fa" stroke="#2f88b0" stroke-width="1.6"/>
-      <path d="M78 8 L86 24 L70 24 M96 14 L86 24 L100 32" fill="none" stroke="#ffffff" stroke-width="1.2"/>`;
-  } else if (s.weapon === "twinblade") {
-    art = `<path d="M10 16 L90 70 M10 70 L90 16" fill="none" stroke="${s.accent}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M14 18 L86 68 M14 68 L86 18" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round"/>`;
-  } else if (s.weapon === "fan") {
-    art = `<path d="M10 76 Q48 8 100 22" fill="none" stroke="${s.accent}" stroke-width="9" stroke-linecap="round" opacity=".9"/>
-      <path d="M16 76 Q50 20 96 30" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M22 70 L88 30 M30 64 L94 38 M40 56 L98 46" stroke="${s.accent}" stroke-width="2" opacity=".8"/>
-      <path d="M84 20 l8 -8 6 9 -7 7 -7 -3 Z" fill="#fff" opacity=".85"/>`;
-  } else if (s.weapon === "umbrella") {
-    art = `<path d="M6 62 Q48 4 104 30" fill="none" stroke="${s.accent}" stroke-width="8" stroke-linecap="round" opacity=".9"/>
-      <path d="M12 66 Q52 14 98 34" fill="none" stroke="${s.color}" stroke-width="2.4"/>
-      <path d="M54 22 Q76 12 96 30 Q76 44 54 22 Z" fill="${s.accent}" stroke="${s.color}" stroke-width="1.6" opacity=".95"/>
-      <path d="M54 22 L75 28 L96 30" fill="none" stroke="#fff" stroke-width="1.2"/>
-      <path d="M92 58 l6 -6 5 7 -5 6 -6 -3 Z" fill="#e2724a" opacity=".9"/>`;
-  } else if (s.weapon === "orb") {
-    art = `<circle cx="82" cy="42" r="24" fill="${s.accent}" opacity=".3"/>
-      <circle cx="82" cy="42" r="16" fill="none" stroke="${s.accent}" stroke-width="3" opacity=".9"/>
-      <circle cx="82" cy="42" r="7" fill="#fff" opacity=".9"/>
-      <path d="M6 68 Q42 34 70 44 M18 82 Q48 62 68 62" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M96 18 l4 -8 4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 Z" fill="${s.accent}"/>`;
-  } else if (s.weapon === "arrow") {
-    art = `<path d="M4 46 L104 40" fill="none" stroke="${s.accent}" stroke-width="3" stroke-linecap="round"/>
-      <path d="M88 32 L108 40 L88 48 Z" fill="${s.color}" stroke="#fff" stroke-width="1"/>
-      <path d="M4 46 L16 36 M4 46 L16 56" fill="none" stroke="${s.color}" stroke-width="2.4"/>
-      <path d="M20 24 Q46 34 70 34" fill="none" stroke="${s.accent}" stroke-width="2" opacity=".8"/>`;
-  } else if (s.weapon === "lance") {
-    art = `<path d="M2 48 L94 42" fill="none" stroke="${s.accent}" stroke-width="8" stroke-linecap="round"/>
-      <path d="M8 48 L100 42" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M88 34 L106 40 L88 50 Z" fill="#fff" opacity=".95"/>
-      <path d="M72 28 Q84 40 72 56" fill="none" stroke="#d94336" stroke-width="3"/>`;
-  } else if (s.weapon === "punch") {
-    art = `<path d="M14 58 Q46 18 82 34" fill="none" stroke="${s.accent}" stroke-width="6" stroke-linecap="round"/>`;
-  } else {
-    art = `<path d="M8 70 Q46 8 98 18" fill="none" stroke="${s.accent}" stroke-width="9" stroke-linecap="round" opacity=".92"/>
-      <path d="M14 72 Q50 20 94 26" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round"/>`;
-  }
-  el.innerHTML = `<svg viewBox="0 0 110 90">${art}</svg>`;
+  el.style.left = (mr.left - ar.left + mr.width / 2 - 75) + "px";
+  el.style.top  = (mr.top - ar.top + mr.height / 2 - 48) + "px";
+  const c = "#ef9a45";
+  const thrust = ["spear", "icespear", "firespear", "lance", "arrow"].indexOf(s.weapon) >= 0;
+  /* 两种形态：突刺类一道直线光，其余一记月牙刀光；统一暖色外晕 + 白芯 */
+  const art = thrust
+    ? `<path d="M12 48 L140 48" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+       <path d="M18 48 L134 48" fill="none" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round"/>
+       <path d="M126 40 L142 48 L126 56 Z" fill="#fffdf8" opacity=".9"/>`
+    : `<path d="M14 82 Q72 6 138 26" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+       <path d="M20 80 Q74 16 134 32" fill="none" stroke="#fffdf8" stroke-width="2.8" stroke-linecap="round"/>`;
+  el.innerHTML = `<svg viewBox="0 0 150 96">${art}</svg>`;
   arena.appendChild(el);
-  setTimeout(() => el.remove(), 360);
+  setTimeout(() => el.remove(), 280);
 }
 function impactEffect(s) {
   const ar = arena.getBoundingClientRect(), mr = monEl.getBoundingClientRect();
   const el = document.createElement("div");
   el.className = "impact go";
-  el.style.left = (mr.left - ar.left + 14) + "px";
-  el.style.top = (mr.top - ar.top + 56) + "px";
-  el.innerHTML = `<svg viewBox="0 0 66 66">
-    <path d="M33 4 L38 24 L58 16 L44 32 L62 42 L42 42 L44 62 L33 46 L22 62 L24 42 L4 42 L22 32 L8 16 L28 24 Z" fill="${s.accent}" opacity=".9"/>
-    <circle cx="33" cy="33" r="10" fill="#fff" opacity=".85"/></svg>`;
+  el.style.left = (mr.left - ar.left + mr.width / 2) + "px";
+  el.style.top  = (mr.top - ar.top + mr.height * .45) + "px";
+  const c = "#ef9a45";
+  el.innerHTML = `<svg viewBox="0 0 84 84">
+    <circle cx="42" cy="42" r="25" fill="none" stroke="#fffdf8" stroke-width="2.4" opacity=".92"/>
+    <circle cx="42" cy="42" r="33" fill="none" stroke="${c}" stroke-width="1.4" opacity=".55"/>
+    <circle cx="42" cy="42" r="5" fill="#fffdf8"/>
+    <path d="M42 26 L42 32 M42 52 L42 58 M26 42 L32 42 M52 42 L58 42" stroke="#fffdf8" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  </svg>`;
   arena.appendChild(el);
-  setTimeout(() => el.remove(), 400);
+  setTimeout(() => el.remove(), 320);
 }
 function weaponImpact(s, dmg, crit) {
   slashEffect(s);
   impactEffect(s);
+  arena.classList.remove("hit-shock"); void arena.offsetWidth; arena.classList.add("hit-shock");
+  setTimeout(() => arena.classList.remove("hit-shock"), 180);
   monEl.classList.remove("hit"); void monEl.offsetWidth; monEl.classList.add("hit");
   setTimeout(() => monEl.classList.remove("hit"), 290);
   floatDmg((crit ? "暴击 -" : "-") + dmg, 76, 40, crit ? "crit" : "");
@@ -2334,7 +2304,7 @@ function floatDmg(text, xPct, yPct, cls) {
   el.textContent = text;
   el.style.left = xPct + "%"; el.style.top = yPct + "%";
   arena.appendChild(el);
-  setTimeout(() => el.remove(), 820);
+  setTimeout(() => el.remove(), 740);
 }
 function monsterAttack() {
   if (gameOver || busy) return;
