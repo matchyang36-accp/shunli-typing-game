@@ -796,7 +796,11 @@
   }
   .cmd-ico { font-size: 16px; line-height: 1.1; color: var(--muted); }
   .cmd-name { font-size: 12px; font-weight: 700; color: #5b5047; letter-spacing: .04em; }
-  .cmd-key em { font-size: 9px; font-style: normal; letter-spacing: .1em; color: #b0a294; }
+  .cmd-key em { font-size: 9px; font-style: normal; letter-spacing: .08em; color: #b0a294; white-space: nowrap; }
+  .cmd-key.active em { color: #b8510e; font-weight: 800; font-size: 10px; }
+  .cmd-key.ult.active em { color: #a96a12; font-weight: 800; font-size: 10px; }
+  .cmd-key:not(.active):hover { transform: translateY(-2px); border-color: #e8a86b; }
+  .cmd-key:not(.active):hover .cmd-name { color: #b8510e; }
   .cmd-fill {
     position: absolute; left: 0; bottom: 0; height: 3px; width: 0;
     background: var(--orange); border-radius: 0 3px 3px 0; transition: width .18s ease;
@@ -924,7 +928,7 @@
         <span>每日签到<em>领取积分</em></span>
       </button>
     </div>
-    <div class="home-foot">顺鲤成章 v1.7 · 十关旅程 · 打字即指令</div>
+    <div class="home-foot">顺鲤成章 v1.8 · 十关旅程 · 点击切换指令</div>
   </div>
 </div>
 <div class="frame game-view hidden" id="gameView">
@@ -1039,9 +1043,9 @@
       <div class="cmd-key ult" data-act="ultimate"><span class="cmd-ico">&#10022;</span><span class="cmd-name">大招</span><em>ULTIMATE</em><span class="cmd-fill"></span></div>
       <div class="cmd-key" data-act="right"><span class="cmd-ico">&#9654;</span><span class="cmd-name">右移</span><em>RIGHT</em><span class="cmd-fill"></span></div>
     </div>
-    <div class="target-label" id="targetLabel">敲对整词 · 执行上方指令</div>
+    <div class="target-label" id="targetLabel">点击上方键切换指令 · 打出对应英语单词即可释放</div>
     <div class="target" id="target"></div>
-    <div class="hint">橘色高亮的键就是要敲的键 · 打对整词执行指令：左右走位、攻击或大招</div>
+    <div class="hint">点击上方指令键随时切换（亮圈为当前指令）· 打出它下方的英语单词即可释放：左右走位、攻击或大招</div>
   </div>
 
   <div class="kb-wrap" id="kbWrap">
@@ -1049,7 +1053,7 @@
     <div class="keyboard" id="keyboard"></div>
   </div>
 </div>
-<div class="footer">顺鲤成章 · 打字即指令 · 左右走位 · 攻击与大招 · 皮肤可通过广告、付费或积分兑换解锁</div>
+<div class="footer">顺鲤成章 · 点击切换指令 · 打出单词释放左右走位、攻击与大招 · 皮肤可通过广告、付费或积分兑换解锁</div>
 
 
 
@@ -2152,8 +2156,9 @@ function goStage(n) {
   showToast(`已前往第 ${n} 关 · ${STAGES[n - 1].name}`);
 }
 
-let wordIdx = 0, pos = 0, combo = 0, rafId = null;
-let currentWord = WORD_POOLS[0][0].w, currentAct = WORD_POOLS[0][0].a, baseX = 0;
+let wordIdx = -1, pos = 0, combo = 0, rafId = null, wordTimer = null;
+let selectedAct = "attack";                       /* 玩家当前点选的指令 */
+let currentWord = "HIT", currentAct = selectedAct, baseX = 0;
 let monsterTimer = null, windupTimer = null, monCharge = 0, gameOver = false, busy = false;
 const MONSTER_INTERVAL = 4600;
 
@@ -2196,13 +2201,19 @@ function updateHp() {
   document.getElementById("monHpText").textContent = `${Math.max(0,monHp)} / ${monMaxHp}`;
 }
 function nextWord() {
-  const pool = WORD_POOLS[stageCfg().pool];
-  wordIdx = (wordIdx + 1) % pool.length;
-  const it = pool[wordIdx];
-  currentWord = it.w; currentAct = it.a;
+  clearTimeout(wordTimer); wordTimer = null;      /* 防止上一轮的延时续词覆盖新词 */
+  /* 只从「当前选中指令」对应的单词里轮换，保证打出来的词一定释放该指令 */
+  const arr = WORD_POOLS[stageCfg().pool].filter(it => it.a === selectedAct);
+  wordIdx = (wordIdx + 1) % arr.length;
+  const it = arr[wordIdx];
+  currentWord = it.w; currentAct = selectedAct;
   pos = 0;
   renderTarget();
   renderCmd();
+}
+function previewWord(act) {
+  const arr = WORD_POOLS[stageCfg().pool].filter(it => it.a === act);
+  return arr.length ? arr[0].w : "";
 }
 function renderTarget() {
   targetEl.innerHTML = "";
@@ -2481,10 +2492,26 @@ function impactEffect(s) {
   spawnWave(cx, cy, 1.35, 110);
 }
 function renderCmd() {
-  const a = ACTS[currentAct];
-  document.getElementById("targetLabel").textContent = `敲对整词 · 指令：${a.icon} ${a.name}`;
-  cmdBar.querySelectorAll(".cmd-key").forEach(k => k.classList.toggle("active", k.dataset.act === currentAct));
+  const a = ACTS[selectedAct];
+  document.getElementById("targetLabel").textContent = `点击切换指令 · 当前 ${a.icon} ${a.name} · 打出单词释放`;
+  cmdBar.querySelectorAll(".cmd-key").forEach(k => {
+    const act = k.dataset.act;
+    k.classList.toggle("active", act === selectedAct);
+    /* 键面小字 = 该指令对应的英语单词；选中键与目标区大字一致 */
+    const em = k.querySelector("em");
+    if (em) em.textContent = act === selectedAct ? currentWord : previewWord(act);
+  });
   renderCmdProgress();
+}
+function switchAct(act) {
+  if (gameOver) return;
+  const k = cmdBar.querySelector(`[data-act="${act}"]`);
+  if (k) { k.classList.remove("tap"); void k.offsetWidth; k.classList.add("tap"); setTimeout(() => k.classList.remove("tap"), 220); }
+  if (act === selectedAct) { showToast(`${ACTS[act].icon} ${ACTS[act].name} · 打出 ${currentWord} 释放`); return; }
+  selectedAct = act;
+  wordIdx = -1;
+  nextWord();                                   /* 立即换出该指令的英语单词 */
+  showToast(`已切换 ${ACTS[act].icon} ${ACTS[act].name} · 打出 ${currentWord} 释放`);
 }
 function renderCmdProgress() {
   cmdBar.querySelectorAll(".cmd-fill").forEach(f => f.style.width = "0%");
@@ -2774,7 +2801,8 @@ function handleInput(raw, keyEl) {
     if (pos >= currentWord.length && !busy) {
       renderTarget();
       executeCommand(currentAct);
-      setTimeout(() => { if (!gameOver && !busy) nextWord(); }, 520);
+      clearTimeout(wordTimer);
+      wordTimer = setTimeout(() => { if (!gameOver && !busy) nextWord(); }, 520);
     } else if (!busy) {
       renderTarget();
     }
@@ -2823,9 +2851,7 @@ function openPanel(name) {
   if (acts[name]) acts[name]();
 }
 document.getElementById("homeStartBtn").addEventListener("click", enterGame);
-cmdBar.querySelectorAll(".cmd-key").forEach(k => k.addEventListener("click", () => {
-  showToast(`打对「${ACTS[k.dataset.act].name}」单词即可发动`);
-}));
+cmdBar.querySelectorAll(".cmd-key").forEach(k => k.addEventListener("click", () => switchAct(k.dataset.act)));
 document.getElementById("homeBtn").addEventListener("click", showHome);
 document.getElementById("endHomeBtn").addEventListener("click", showHome);
 document.querySelectorAll(".home-entry").forEach(b => b.addEventListener("click", () => openPanel(b.dataset.panel)));
@@ -2907,7 +2933,7 @@ renderUpgrades();
 renderSign();
 equipSkin("ink");
 renderMonster();
-renderTarget();
+nextWord();
 startMonsterClock();
 showHome();
 </script>
