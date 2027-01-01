@@ -950,7 +950,7 @@
         <span>每日签到<em>第 7 天送白起</em></span>
       </button>
     </div>
-    <div class="home-foot">顺鲤成章 v2.0 · 十关旅程 · 点击切换指令</div>
+    <div class="home-foot">顺鲤成章 v2.1 · 十关旅程 · 点击切换指令</div>
   </div>
 </div>
 <div class="frame game-view hidden" id="gameView">
@@ -1067,7 +1067,7 @@
     </div>
     <div class="target-label" id="targetLabel">点击上方键切换指令 · 打出对应英语单词即可释放</div>
     <div class="target" id="target"></div>
-    <div class="hint">点击上方指令键随时切换（亮圈为当前指令）· 打出它下方的英语单词即可释放；大招有冷却，攻击无 CD 可连续出击</div>
+    <div class="hint">点击上方指令键随时切换（亮圈为当前指令）· 打出它下方的英语单词即可释放；大招有冷却（30 秒 → 满级 20 秒，每升 1 级少 1 秒），攻击无 CD 可连续出击</div>
   </div>
 
   <div class="kb-wrap" id="kbWrap">
@@ -1075,7 +1075,7 @@
     <div class="keyboard" id="keyboard"></div>
   </div>
 </div>
-<div class="footer">顺鲤成章 · 点击切换指令 · 大招有冷却、攻击无 CD · 打出单词释放左右走位、攻击与大招 · 皮肤可通过广告、付费或积分兑换解锁</div>
+<div class="footer">顺鲤成章 · 点击切换指令 · 大招有冷却（30→20 秒，随等级递减）、攻击无 CD · 打出单词释放左右走位、攻击与大招 · 皮肤可通过广告、付费或积分兑换解锁</div>
 
 
 
@@ -1339,12 +1339,12 @@ const GEAR = {
     { id:"bumei",     name:"不灭金身", lv:9, price:800, hp:130, def:9, hpStep:50, defStep:3, icon:"aura",   desc:"金刚不坏，万法难伤" }
   ],
   skill: [
-    { id:"shenglong", name:"升龙击", lv:0, price:0, cd:12, icon:"dragon", desc:"将敌军击飞；如果你接攻击足够快，可以达成连击效果" },
-    { id:"xuanfeng",  name:"旋风斩", lv:1, price:0, cd:10, icon:"whirl",  desc:"旋身卷起花旋风，扫击身前之敌" },
-    { id:"yueli",     name:"跃鲤斩", lv:3, price:0, cd:9,  icon:"fish",   desc:"如锦鲤出水，一跃一斩，出手更快" },
-    { id:"longyin",   name:"龙吟破", lv:5, price:0, cd:8,  icon:"dragon", desc:"龙吟震野，一击贯穿护甲" },
-    { id:"fenghuo",   name:"风火轮", lv:7, price:0, cd:7,  icon:"fire",   desc:"踏火而行，连击不断" },
-    { id:"qitianbang",name:"齐天一棒",lv:9, price:0, cd:6, icon:"smash",  desc:"当头一棒，威力冠绝全场" }
+    { id:"shenglong", name:"升龙击", lv:0, price:0, icon:"dragon", desc:"将敌军击飞；如果你接攻击足够快，可以达成连击效果" },
+    { id:"xuanfeng",  name:"旋风斩", lv:1, price:0, icon:"whirl",  desc:"旋身卷起花旋风，扫击身前之敌" },
+    { id:"yueli",     name:"跃鲤斩", lv:3, price:0, icon:"fish",   desc:"如锦鲤出水，一跃一斩，出手更快" },
+    { id:"longyin",   name:"龙吟破", lv:5, price:0, icon:"dragon", desc:"龙吟震野，一击贯穿护甲" },
+    { id:"fenghuo",   name:"风火轮", lv:7, price:0, icon:"fire",   desc:"踏火而行，连击不断" },
+    { id:"qitianbang",name:"齐天一棒",lv:9, price:0, icon:"smash",  desc:"当头一棒，威力冠绝全场" }
   ]
 };
 let charTab = "weapon";
@@ -1378,7 +1378,7 @@ function isOwned(g, tab) {
 function gearStat(g, lv) {
   return { atk: (g.atk || 0) + (g.step || 0) * (lv - 1),
            hp:  (g.hp || 0) + (g.hpStep || 0) * (lv - 1),
-           def: (g.def || 0) + (g.defStep || 0) * (lv - 1), cd: g.cd };
+           def: (g.def || 0) + (g.defStep || 0) * (lv - 1) };
 }
 function gearBonus() {
   const w = GEAR.weapon.find(x => x.id === equipped.weapon) || GEAR.weapon[0];
@@ -1430,8 +1430,9 @@ function renderCharInfo() {
   const cur = gearStat(g, lv), nxt = gearStat(g, nlv);
   let rows, curTxt, nxtTxt;
   if (isSkill) {
-    rows = `<div class="ci-stat">大招 CD <b>${g.cd} 秒</b></div><div class="ci-stat">解锁等级 <b>Lv.${g.lv}</b></div>`;
-    curTxt = `大招 CD ${g.cd} 秒`; nxtTxt = "随角色等级解锁更短冷却";
+    rows = `<div class="ci-stat">大招 CD <b>${ultCdSec()} 秒</b></div><div class="ci-stat">角色等级 <b>Lv.${level}</b></div>`;
+    curTxt = `大招 CD ${ultCdSec()} 秒`;
+    nxtTxt = `下一级 ${ultCdAt(Math.min(UP_MAX, level + 1))} 秒`;
   } else if (charTab === "weapon") {
     rows = `<div class="ci-stat">攻击 <b>+${cur.atk}</b><i>→</i><b class="up">+${nxt.atk}</b></div>` +
            `<div class="ci-stat">装备等级 <b>Lv.${lv}</b><i>→</i><b class="up">Lv.${nlv}</b></div>`;
@@ -1441,10 +1442,10 @@ function renderCharInfo() {
            `<div class="ci-stat">生命 <b>+${cur.hp}</b><i>→</i><b class="up">+${nxt.hp}</b></div>`;
     curTxt = `减伤 ${cur.def} · 生命 +${cur.hp}`; nxtTxt = `减伤 ${nxt.def} · 生命 +${nxt.hp}`;
   }
-  const cdline = isSkill ? `大招冷却 ${g.cd} 秒 · 需要 Lv.${g.lv} 解锁`
+  const cdline = isSkill ? `大招 CD ${ultCdSec()} 秒 · 角色 Lv.${level} · 满级 20 秒`
     : (!own ? (level < g.lv ? `需要角色 Lv.${g.lv} · 售价 ${g.price} 积分` : `售价 ${g.price} 积分 · 尚未购买`)
             : (g.price === 0 ? "初始装备 · 无需购买" : `已购买 · Lv.${lv} / ${GEAR_MAX_LV}`));
-  const desc = isSkill ? "技能随角色等级解锁，装备后即为大招的冷却时间，等级越高放大招越频繁。"
+  const desc = isSkill ? "大招 CD 只由角色等级决定：初始 30 秒，每升 1 级少 1 秒，满级 10 级 20 秒；与皮肤、兵器、技能无关。"
     : charTab === "weapon" ? "武器的攻击力直接影响每一次敲键出手的伤害，兵器越锋利，打字打怪越快。"
     : "盾牌与战甲提升生命上限，并逐点抵消怪物每次攻击的伤害，抵御越厚，站得越久。";
   box.innerHTML =
@@ -2111,6 +2112,8 @@ function buyUpgrade() {
   saveProgress();
   renderUpgrades();
   syncPoints();
+  updateUltCd();
+  if (charTab === "skill") renderCharInfo();
   showToast(`升至 ${level} 级 · 消耗 ${cost} 积分`);
 }
 function todayStr() {
@@ -2530,11 +2533,12 @@ function impactEffect(s) {
   spawnWave(cx, cy, 1, 0);
   spawnWave(cx, cy, 1.35, 110);
 }
-/* ===== v1.9 大招冷却：CD 直接取当前装备技能在兵器谱里的冷却秒数 ===== */
-function ultCdSec() {
-  const sk = GEAR.skill.find(x => x.id === equipped.skill) || GEAR.skill[0];
-  return sk.cd;
+/* ===== v2.1 大招冷却：只由角色等级决定，与皮肤/兵器/技能无关 =====
+   等级 0~10 共 11 档：初始 30 秒，每升 1 级少 1 秒，满级 20 秒 */
+function ultCdAt(lv) {
+  return Math.max(20, Math.min(30, 30 - Math.max(0, Math.min(UP_MAX, lv))));
 }
+function ultCdSec() { return ultCdAt(level); }
 let ultReadyAt = 0, ultCdTimer = null;
 function ultCdLeft() { return Math.max(0, Math.ceil((ultReadyAt - Date.now()) / 1000)); }
 function startUltCd() {
