@@ -494,6 +494,12 @@
   .sign-day.today { border-color: var(--orange); background: #fff4e4; box-shadow: 0 0 0 2px rgba(242,140,60,.2); }
   .sign-day b { display: block; font-size: 12px; color: #6b625a; }
   .sign-day span { font-size: 13px; font-weight: 800; color: var(--orange-deep); }
+  .sign-day .gift {
+    display: block; margin-top: 4px; font-size: 10px; font-style: normal; font-weight: 800;
+    color: #fff; background: var(--orange-deep); border-radius: 6px; padding: 2px 0;
+    letter-spacing: .3px; white-space: nowrap;
+  }
+  .sign-day.done .gift { background: var(--good); }
 
   /* 关卡选择弹窗 */
   .stage-modal { width: min(720px, 100%); }
@@ -941,10 +947,10 @@
       </button>
       <button class="home-entry" data-panel="sign">
         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
-        <span>每日签到<em>领取积分</em></span>
+        <span>每日签到<em>第 7 天送白起</em></span>
       </button>
     </div>
-    <div class="home-foot">顺鲤成章 v1.9 · 十关旅程 · 点击切换指令</div>
+    <div class="home-foot">顺鲤成章 v2.0 · 十关旅程 · 点击切换指令</div>
   </div>
 </div>
 <div class="frame game-view hidden" id="gameView">
@@ -1147,7 +1153,7 @@
   <div class="mini-modal">
     <button class="up-close" id="closeSign">×</button>
     <h3>七日签到</h3>
-    <p>每日签到领取积分，可用于升级与兑换简单皮肤</p>
+    <p>每日签到领取积分（10 / 20 / 25 起每天 +5），第 7 天额外赠送「白起」皮肤</p>
     <div class="sign-grid" id="signGrid"></div>
     <div class="overlay-bottom"><button class="btn primary" id="signBtn">领取今日积分</button></div>
   </div>
@@ -2111,7 +2117,8 @@ function todayStr() {
   const d = new Date();
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 }
-const SIGN_REWARDS = [10, 15, 20, 25, 30, 35, 50];
+const SIGN_REWARDS = [10, 20, 25, 30, 35, 40, 45];
+const SIGN_DAY7_SKIN = "baiqi";
 function renderSign() {
   const g = document.getElementById("signGrid");
   g.innerHTML = "";
@@ -2121,12 +2128,15 @@ function renderSign() {
   for (let i = 0; i < 7; i++) {
     const d = document.createElement("div");
     d.className = "sign-day" + (i < doneCount ? " done" : !claimed && i === doneCount ? " today" : "");
-    d.innerHTML = `<b>第 ${i + 1} 天</b><span>${SIGN_REWARDS[i]} 积分</span>`;
+    const gift = i === 6 ? `<i class="gift">+ 白起</i>` : "";
+    d.innerHTML = `<b>第 ${i + 1} 天</b><span>${SIGN_REWARDS[i]} 积分</span>${gift}`;
     g.appendChild(d);
   }
   const btn = document.getElementById("signBtn");
   btn.disabled = claimed;
-  btn.textContent = claimed ? "今日已领取" : `领取第 ${doneCount + 1} 天积分`;
+  btn.textContent = claimed ? "今日已领取"
+    : doneCount === 6 ? "领取第 7 天奖励（含白起）"
+    : `领取第 ${doneCount + 1} 天积分`;
 }
 function doSign() {
   if (signLast === todayStr()) return;
@@ -2134,8 +2144,21 @@ function doSign() {
   const reward = SIGN_REWARDS[idx];
   signDay++; signLast = todayStr();
   addCoins(reward);
+  let msg = `签到成功，获得 ${reward} 积分`;
+  if (idx === 6) {
+    const sk = SKINS.find(x => x.id === SIGN_DAY7_SKIN);
+    if (sk && !unlocked.has(SIGN_DAY7_SKIN)) {
+      unlocked.add(SIGN_DAY7_SKIN);
+      saveSkins();
+      equipSkin(SIGN_DAY7_SKIN);
+      renderSkinGrid();
+      msg += ` · 七日达成，解锁并装备「${sk.name}」`;
+    } else {
+      msg += ` · 七日达成（「白起」已在图鉴中）`;
+    }
+  }
   renderSign();
-  showToast(`签到成功，获得 ${reward} 积分`);
+  showToast(msg);
 }
 
 /* 关卡面板：只能手动跳转到已解锁关卡 */
