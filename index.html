@@ -832,6 +832,22 @@
     65% { transform: scale(1.08); } 100% { transform: scale(1); }
   }
   .cmd-key.tap { animation: cmdTap .2s ease; }
+  .cmd-cd {
+    position: absolute; inset: 0; z-index: 2; border-radius: 13px;
+    background: rgba(74,62,50,.66); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800; letter-spacing: .04em;
+    pointer-events: none; opacity: 0; transition: opacity .2s;
+  }
+  .cmd-cd::before {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 3px;
+    width: var(--cdw, 0%); background: var(--orange); transition: width .2s linear;
+  }
+  .cmd-key.cooling .cmd-cd { opacity: 1; }
+  .cmd-key.cooling { filter: saturate(.4); }
+  .cmd-key.cooling:not(.active) { cursor: not-allowed; }
+  .cmd-key.cooling:not(.active):hover { transform: none; border-color: var(--line); }
+  .cmd-key.cooling:not(.active):hover .cmd-name { color: #5b5047; }
   @keyframes cmdTap { 0%,100% { transform: scale(1); } 50% { transform: scale(.94); } }
   .hero.walk-r .hero-breathe { animation: walkR .42s ease; }
   .hero.walk-l .hero-breathe { animation: walkL .42s ease; }
@@ -928,7 +944,7 @@
         <span>每日签到<em>领取积分</em></span>
       </button>
     </div>
-    <div class="home-foot">顺鲤成章 v1.8 · 十关旅程 · 点击切换指令</div>
+    <div class="home-foot">顺鲤成章 v1.9 · 十关旅程 · 点击切换指令</div>
   </div>
 </div>
 <div class="frame game-view hidden" id="gameView">
@@ -1040,12 +1056,12 @@
     <div class="cmd-bar" id="cmdBar">
       <div class="cmd-key" data-act="left"><span class="cmd-ico">&#9664;</span><span class="cmd-name">左移</span><em>LEFT</em><span class="cmd-fill"></span></div>
       <div class="cmd-key" data-act="attack"><span class="cmd-ico">&#9876;</span><span class="cmd-name">攻击</span><em>ATTACK</em><span class="cmd-fill"></span></div>
-      <div class="cmd-key ult" data-act="ultimate"><span class="cmd-ico">&#10022;</span><span class="cmd-name">大招</span><em>ULTIMATE</em><span class="cmd-fill"></span></div>
+      <div class="cmd-key ult" data-act="ultimate"><span class="cmd-ico">&#10022;</span><span class="cmd-name">大招</span><em>ULTIMATE</em><span class="cmd-fill"></span><span class="cmd-cd"></span></div>
       <div class="cmd-key" data-act="right"><span class="cmd-ico">&#9654;</span><span class="cmd-name">右移</span><em>RIGHT</em><span class="cmd-fill"></span></div>
     </div>
     <div class="target-label" id="targetLabel">点击上方键切换指令 · 打出对应英语单词即可释放</div>
     <div class="target" id="target"></div>
-    <div class="hint">点击上方指令键随时切换（亮圈为当前指令）· 打出它下方的英语单词即可释放：左右走位、攻击或大招</div>
+    <div class="hint">点击上方指令键随时切换（亮圈为当前指令）· 打出它下方的英语单词即可释放；大招有冷却，攻击无 CD 可连续出击</div>
   </div>
 
   <div class="kb-wrap" id="kbWrap">
@@ -1053,7 +1069,7 @@
     <div class="keyboard" id="keyboard"></div>
   </div>
 </div>
-<div class="footer">顺鲤成章 · 点击切换指令 · 打出单词释放左右走位、攻击与大招 · 皮肤可通过广告、付费或积分兑换解锁</div>
+<div class="footer">顺鲤成章 · 点击切换指令 · 大招有冷却、攻击无 CD · 打出单词释放左右走位、攻击与大招 · 皮肤可通过广告、付费或积分兑换解锁</div>
 
 
 
@@ -1408,8 +1424,8 @@ function renderCharInfo() {
   const cur = gearStat(g, lv), nxt = gearStat(g, nlv);
   let rows, curTxt, nxtTxt;
   if (isSkill) {
-    rows = `<div class="ci-stat">冷却 <b>${g.cd} 秒</b></div><div class="ci-stat">解锁等级 <b>Lv.${g.lv}</b></div>`;
-    curTxt = `冷却 ${g.cd} 秒`; nxtTxt = "随角色等级解锁更强招式";
+    rows = `<div class="ci-stat">大招 CD <b>${g.cd} 秒</b></div><div class="ci-stat">解锁等级 <b>Lv.${g.lv}</b></div>`;
+    curTxt = `大招 CD ${g.cd} 秒`; nxtTxt = "随角色等级解锁更短冷却";
   } else if (charTab === "weapon") {
     rows = `<div class="ci-stat">攻击 <b>+${cur.atk}</b><i>→</i><b class="up">+${nxt.atk}</b></div>` +
            `<div class="ci-stat">装备等级 <b>Lv.${lv}</b><i>→</i><b class="up">Lv.${nlv}</b></div>`;
@@ -1419,10 +1435,10 @@ function renderCharInfo() {
            `<div class="ci-stat">生命 <b>+${cur.hp}</b><i>→</i><b class="up">+${nxt.hp}</b></div>`;
     curTxt = `减伤 ${cur.def} · 生命 +${cur.hp}`; nxtTxt = `减伤 ${nxt.def} · 生命 +${nxt.hp}`;
   }
-  const cdline = isSkill ? `冷却时间 ${g.cd} 秒 · 需要 Lv.${g.lv} 解锁`
+  const cdline = isSkill ? `大招冷却 ${g.cd} 秒 · 需要 Lv.${g.lv} 解锁`
     : (!own ? (level < g.lv ? `需要角色 Lv.${g.lv} · 售价 ${g.price} 积分` : `售价 ${g.price} 积分 · 尚未购买`)
             : (g.price === 0 ? "初始装备 · 无需购买" : `已购买 · Lv.${lv} / ${GEAR_MAX_LV}`));
-  const desc = isSkill ? "技能随角色等级解锁，决定出手的招式与节奏。"
+  const desc = isSkill ? "技能随角色等级解锁，装备后即为大招的冷却时间，等级越高放大招越频繁。"
     : charTab === "weapon" ? "武器的攻击力直接影响每一次敲键出手的伤害，兵器越锋利，打字打怪越快。"
     : "盾牌与战甲提升生命上限，并逐点抵消怪物每次攻击的伤害，抵御越厚，站得越久。";
   box.innerHTML =
@@ -2491,6 +2507,29 @@ function impactEffect(s) {
   spawnWave(cx, cy, 1, 0);
   spawnWave(cx, cy, 1.35, 110);
 }
+/* ===== v1.9 大招冷却：CD 直接取当前装备技能在兵器谱里的冷却秒数 ===== */
+function ultCdSec() {
+  const sk = GEAR.skill.find(x => x.id === equipped.skill) || GEAR.skill[0];
+  return sk.cd;
+}
+let ultReadyAt = 0, ultCdTimer = null;
+function ultCdLeft() { return Math.max(0, Math.ceil((ultReadyAt - Date.now()) / 1000)); }
+function startUltCd() {
+  ultReadyAt = Date.now() + ultCdSec() * 1000;
+  clearInterval(ultCdTimer);
+  ultCdTimer = setInterval(updateUltCd, 200);
+  updateUltCd();
+}
+function updateUltCd() {
+  const k = cmdBar.querySelector('[data-act="ultimate"]');
+  const badge = k && k.querySelector(".cmd-cd");
+  if (!badge) return;
+  const left = ultCdLeft();
+  k.classList.toggle("cooling", left > 0);
+  badge.textContent = left > 0 ? left + "s" : "";
+  badge.style.setProperty("--cdw", (left > 0 ? Math.min(100, left / ultCdSec() * 100) : 0) + "%");
+  if (left <= 0) { clearInterval(ultCdTimer); ultCdTimer = null; }
+}
 function renderCmd() {
   const a = ACTS[selectedAct];
   document.getElementById("targetLabel").textContent = `点击切换指令 · 当前 ${a.icon} ${a.name} · 打出单词释放`;
@@ -2505,6 +2544,7 @@ function renderCmd() {
 }
 function switchAct(act) {
   if (gameOver) return;
+  if (act === "ultimate" && ultCdLeft() > 0) { showToast(`大招冷却中 · 还需 ${ultCdLeft()} 秒`); return; }
   const k = cmdBar.querySelector(`[data-act="${act}"]`);
   if (k) { k.classList.remove("tap"); void k.offsetWidth; k.classList.add("tap"); setTimeout(() => k.classList.remove("tap"), 220); }
   if (act === selectedAct) { showToast(`${ACTS[act].icon} ${ACTS[act].name} · 打出 ${currentWord} 释放`); return; }
@@ -2530,6 +2570,7 @@ function floatCmd(text, xPct, yPct) {
   setTimeout(() => el.remove(), 820);
 }
 function executeCommand(act) {
+  if (act === "ultimate" && ultCdLeft() > 0) { showToast(`大招冷却中 · 还需 ${ultCdLeft()} 秒`); return false; }
   const k = cmdBar.querySelector(`[data-act="${act}"]`);
   if (k) {
     k.classList.remove("fire"); void k.offsetWidth; k.classList.add("fire");
@@ -2537,8 +2578,9 @@ function executeCommand(act) {
   }
   if (act === "right") walkHero(1);
   else if (act === "left") walkHero(-1);
-  else if (act === "ultimate") ultimateAttack();
+  else if (act === "ultimate") { ultimateAttack(); return true; }   /* 大招内部已自行换词 */
   else heroAttack();
+  return false;
 }
 function walkHero(dir) {
   /* 若上一次攻击动画尚未结束，先收尾再走位，避免 transform 互相覆盖 */
@@ -2560,6 +2602,7 @@ function walkHero(dir) {
   spawnSparks(hr.left - ar.left + hr.width * .4, hr.bottom - ar.top - 6, 8, .7);
   floatCmd(`${ACTS[act].icon} ${ACTS[act].name}`, 18, 44);
 }
+function showUltCdHint() { showToast(`大招冷却 ${ultCdSec()} 秒 · 已切回攻击（无 CD）`); }
 function ultFlash() {
   const f = document.createElement("div");
   f.className = "ult-flash go";
@@ -2602,6 +2645,11 @@ function ultimateAttack() {
   const base = 10 + Math.min(combo, 12) * 2 + level * 4 + gearBonus().atk;
   const dmg = base * 3 + 20;
   ultFlash(); ultWord("大 招");
+  startUltCd();                                  /* 大招进入冷却 */
+  selectedAct = "attack";                         /* 冷却期间自动切回攻击指令 */
+  wordIdx = -1;
+  nextWord();
+  showUltCdHint();
   arena.classList.remove("ult-shock"); void arena.offsetWidth; arena.classList.add("ult-shock");
   setTimeout(() => arena.classList.remove("ult-shock"), 460);
   setTimeout(() => {
@@ -2800,9 +2848,11 @@ function handleInput(raw, keyEl) {
     leapFromKey(hit);
     if (pos >= currentWord.length && !busy) {
       renderTarget();
-      executeCommand(currentAct);
-      clearTimeout(wordTimer);
-      wordTimer = setTimeout(() => { if (!gameOver && !busy) nextWord(); }, 520);
+      const selfNext = executeCommand(currentAct);
+      if (!selfNext) {
+        clearTimeout(wordTimer);
+        wordTimer = setTimeout(() => { if (!gameOver && !busy) nextWord(); }, 520);
+      }
     } else if (!busy) {
       renderTarget();
     }
